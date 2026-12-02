@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CosHub Schweiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: con night, like the CosHub midterm slides
+   IDEA the con badge on a lanyard under stage light: navy hall, magenta spotlight glow
+   PICTURE members as illustrated faces with speech bubbles on the glowing hero; cartoon builds
+   COLOUR midnight navy, magenta glow, hot pink buttons, cyan accents, gold details
+   TYPE Jost (like the slide title) + Figtree
+   LAYOUT sticky nav, full-width glowing bands, 1160px content; stacks below 860px */
+:root{color-scheme:dark;--ink:#f6f4ff;--navy:#0a0930;--mute:#b7b3e6;--bg:#0a0930;--surf:rgba(25,22,82,.86);--surf2:#1b1858;--line:#312e7c;--soft:#272473;--blue:#2ad1ef;--cyan:#2ad1ef;--pink:#ff3fa4;--vio:#8b3dff;--yel:#ffd23f;--mint:#3ddc97;--sky:#4cc9f0;--lil:#b49bff;--ok:#3ee39a}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(55% 45% at 100% 0%,rgba(181,23,158,.28),transparent 70%),radial-gradient(45% 40% at 0% 70%,rgba(51,70,255,.22),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0;font-weight:700}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.in{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
+.mu{color:var(--mute);font-size:14px}
+.hd{position:sticky;top:0;z-index:15;background:rgba(10,9,48,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hr{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font-family:Jost,sans-serif;font-weight:800;font-size:24px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--pink),var(--vio));display:grid;place-items:center;font-style:normal;color:#fff;font-size:16px}
+.logo b{color:var(--pink)}
+.nav{display:flex;gap:2px;margin-right:auto}
+.nav a{padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.nav .on{background:var(--soft);color:var(--cyan)}
+.tools{display:flex;align-items:center;gap:8px}
+.lang{display:flex;background:var(--soft);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;border-radius:99px;padding:5px 10px;font-size:13px;font-weight:700;min-height:32px}
+.lang .on{background:var(--cyan);color:var(--navy)}
+.ib{width:42px;height:42px;border:0;background:var(--soft);border-radius:12px;display:grid;place-items:center;position:relative}
+.ib i{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:#fff;font:700 12px/20px Figtree,sans-serif;font-style:normal;text-align:center;padding:0 5px}
+.meav{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.nav2{display:none}
+body.out .nav,body.out .nav2,body.out .ib,body.out .meav{display:none}
+body.guest .ib{display:none}
+main{min-height:60vh;padding-bottom:20px}
+.btn{display:inline-grid;place-items:center;border:0;border-radius:99px;padding:10px 20px;font-weight:700;font-size:15px;min-height:46px;background:var(--pink);color:#fff;white-space:nowrap;box-shadow:0 6px 18px rgba(255,63,164,.25)}
+.btn:hover{filter:brightness(1.08)}
+.btn.y{background:none;border:2px solid var(--cyan);color:var(--cyan);box-shadow:none}
+.btn.w{background:#fff;color:var(--navy);box-shadow:none}
+.btn.g{background:var(--soft);color:var(--ink);box-shadow:none}
+.btn.on{background:var(--cyan);color:var(--navy);box-shadow:none}
+.btn.wab{background:#25d366;color:#06281a;box-shadow:none}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lk{background:none;border:0;padding:0;color:var(--cyan);font-weight:700;font-size:inherit}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:#dccbff;white-space:nowrap}
+.pill.u{background:rgba(255,63,164,.18);color:#ff9fd0}
+.pill.ok{background:rgba(62,227,154,.16);color:var(--ok)}
+.stk{position:absolute;top:10px;left:10px;z-index:2;background:var(--s,var(--pink));color:#fff;font:800 12px/1 Jost,sans-serif;letter-spacing:.04em;padding:6px 10px;border-radius:8px;transform:rotate(-4deg);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.sent{color:var(--ok);font-weight:700}
+.hero-b,.lgb{position:relative;overflow:hidden;background:radial-gradient(55% 85% at 78% 45%,rgba(214,22,150,.95),rgba(181,23,158,.35) 45%,transparent 75%),radial-gradient(40% 60% at 100% 0%,rgba(40,90,255,.55),transparent 70%),linear-gradient(115deg,#141089 0%,#0d0b3e 55%,#2a0b5e 100%)}
+.hero-b{padding:clamp(28px,4vw,52px) 0 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;text-wrap:balance}
+.hero .tag{display:inline-block;color:var(--cyan);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:14px 0 22px}
+.crowd{position:relative;width:100%;aspect-ratio:1.15}
+.ppl{position:absolute;display:block;line-height:0;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.35)}
+.ppl svg{width:100%;height:auto;display:block}
+.bub{position:absolute;background:#fff;color:var(--navy);font-weight:700;font-size:clamp(12px,1.4vw,15px);line-height:1.3;padding:8px 12px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.3);max-width:44%}
+.bub.b1{left:0;top:3%}
+.bub.b1::after{content:"";position:absolute;right:-10px;top:14px;border:8px solid transparent;border-left:10px solid #fff}
+.bub.b2{left:52%;top:84%}
+.bub.b2::after{content:"";position:absolute;left:30px;top:-14px;border:7px solid transparent;border-bottom:10px solid #fff}
+.tkt{position:absolute;left:76%;top:30%;background:var(--cyan);color:var(--navy);font:700 13px/1.15 Jost,sans-serif;padding:8px 12px;border-radius:10px;transform:rotate(8deg);box-shadow:0 8px 20px rgba(0,0,0,.3);text-align:center}
+.tkt b{display:block;font-size:18px;white-space:nowrap}
+.cf{position:absolute;display:block}
+.cf.a{width:14px;height:14px;border-radius:50%;background:var(--yel);left:46%;top:44%}
+.cf.b{width:16px;height:16px;background:var(--cyan);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:90%;top:70%}
+.cf.c{width:18px;height:18px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:30%;top:2%}
+.cf.d{width:10px;height:10px;border-radius:50%;background:#fff;left:4%;top:92%}
+.cf.e{width:20px;height:20px;background:var(--cyan);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);left:94%;top:14%}
+.next{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:22px;align-items:center;margin-top:-34px;background:linear-gradient(120deg,#25228a,#1b1858);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px 22px 20px;box-shadow:0 18px 40px rgba(5,8,60,.4);z-index:2}
+.slot{position:absolute;top:10px;left:50%;width:56px;height:9px;margin-left:-28px;border-radius:9px;background:var(--bg)}
+.date{background:var(--c);color:#fff;border-radius:16px;padding:14px;text-align:center}
+.date b{display:block;font-family:Jost,sans-serif;font-size:32px;line-height:1;white-space:nowrap;font-weight:800}
+.date span{font-size:13px;font-weight:700}
+.next small{font-size:13px;color:var(--cyan);font-weight:700}
+.next h2{font-size:24px;margin:2px 0}
+.cdn{display:flex;gap:8px}
+.cdn span{min-width:58px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:12px;text-align:center;padding:7px 4px;font-size:12px;color:var(--mute);font-weight:600}
+.cdn b{display:block;font-family:Jost,sans-serif;font-size:23px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.stack{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mute);font-weight:600}
+.stack svg{margin-left:-10px;border:2px solid #1b1858;border-radius:50%;box-sizing:content-box}
+.stack svg:first-child{margin-left:0}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:44px 0 16px}
+.sec h2{font-size:24px;display:flex;align-items:center}
+.sec h2::before{content:"";flex:none;width:18px;height:18px;margin-right:10px;background:var(--cyan);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.sec a{font-size:15px;font-weight:700;color:var(--cyan);white-space:nowrap}
+.pt{padding-block:32px 4px}
+.pt h1{font-size:clamp(32px,4vw,46px);font-weight:800}
+.pt p{color:var(--mute);margin:8px 0 0;max-width:44em}
+.ptr{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.back{display:inline-block;font-weight:700;color:var(--cyan)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.card{display:block;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px}
+a.card,.tc,.crow,.tile{transition:transform .15s,border-color .15s}
+a.card:hover,.tc:hover,.crow:hover,.tile:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
+.card h3{font-size:17px;margin:10px 0 4px}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.who{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;flex-wrap:wrap}
+.who .r{margin-left:auto;color:var(--mute)}
+.pulse{animation:pu 1.6s ease-in-out 3;border-color:var(--pink)}
+@keyframes pu{50%{box-shadow:0 0 0 6px rgba(255,63,164,.35)}}
+.list{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);font-size:15px;width:100%;background:none;text-align:left}
+.li:last-child{border-bottom:0}
+a.li:hover{background:rgba(255,255,255,.04)}
+.li small{color:var(--mute);white-space:nowrap;font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;padding-block:28px 40px}
+.side.l{grid-template-columns:360px minmax(0,1fr)}
+.stick{position:sticky;top:88px;display:grid;gap:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--surf);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;min-height:40px}
+.chip.on{background:var(--cyan);color:var(--navy);border-color:var(--cyan)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;display:grid;gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tic{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--vio));display:grid;place-items:center;margin-bottom:10px}
+.tic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-family:Jost,sans-serif;font-size:19px}
+.tile span{color:var(--mute);font-size:14px}
+.tile .arr{position:absolute;top:18px;right:18px;color:var(--cyan);font-weight:800;font-size:20px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:h}
+.how div{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how div::before{counter-increment:h;content:counter(h);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--cyan);font:800 16px Jost,sans-serif;margin-bottom:10px}
+.how b{display:block;font-family:Jost,sans-serif;font-size:17px;margin-bottom:4px}
+.how p{margin:0;font-size:14px;color:var(--mute)}
+.art{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#1b1858}
+.art>svg,.art>img,.blr>svg{display:block;width:100%;height:100%;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px}
+.bc .bi{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.bc .bi div{font-size:13px;color:var(--mute)}
+.bc .bi b{display:block;font-size:15px;color:var(--ink)}
+.bc:hover .art{box-shadow:0 0 0 2px var(--cyan)}
+.like{border:1.5px solid var(--line);background:var(--surf);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700;min-height:38px;white-space:nowrap}
+.like.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.feat{display:grid;background:var(--surf);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feat .art{border-radius:0;aspect-ratio:16/8}
+.feat>div:last-child{padding:18px 20px 20px;display:grid;gap:8px}
+.feat h3{font-size:24px}
+.tc{display:block}
+.tc b{display:block;font-family:Jost,sans-serif;font-size:17px;margin-top:10px;line-height:1.2}
+.blr{position:absolute;inset:0;filter:blur(12px) brightness(.6) saturate(.8)}
+.lko{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;font-weight:700;font-size:14px;text-align:center;padding:10px;z-index:1}
+.lko svg{width:44px;height:44px;padding:9px;border-radius:50%;background:rgba(10,9,48,.75);stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gbar{background:linear-gradient(90deg,rgba(255,63,164,.22),rgba(42,209,239,.16));border-bottom:1px solid var(--line);font-size:14px}
+.gbar .in{padding-block:10px}
+.lockp{max-width:720px;margin:48px auto 0;text-align:center}
+.bigi{width:88px;height:88px;margin:0 auto 18px;border-radius:26px;background:linear-gradient(135deg,var(--pink),var(--vio));display:grid;place-items:center}
+.bigi svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lockp h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.perks{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left}
+.perks li{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center}
+.perks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--ok);color:var(--navy);display:grid;place-items:center;font-size:13px}
+.crows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px}
+.crow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px}
+.cd{background:var(--c);color:#fff;border-radius:14px;text-align:center;padding:14px 4px}
+.cd b{display:block;font-family:Jost,sans-serif;font-size:26px;line-height:1;white-space:nowrap;font-weight:800}
+.cd span{font-size:13px;font-weight:700}
+.crow h3{font-size:19px}
+.crow p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.cband{padding-block:32px;background:radial-gradient(60% 120% at 85% 50%,color-mix(in srgb,var(--c) 85%,#ff3fa4),transparent 75%),linear-gradient(115deg,#0d0b3e,color-mix(in srgb,var(--c) 70%,#0d0b3e))}
+.cg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.big{font-family:Jost,sans-serif;font-weight:800;font-size:clamp(44px,6vw,68px);line-height:1;white-space:nowrap}
+.big small{display:block;font-family:Figtree,sans-serif;font-size:16px;font-weight:700;margin-top:6px}
+.cband h1{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+.cband p{margin:6px 0 0;opacity:.92}
+.gb{display:grid;justify-items:end;gap:10px}
+.gb .stack{color:#fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:24px 0 20px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;font-size:15px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;min-height:48px;white-space:nowrap}
+.tabs .on{color:var(--ink);border-color:var(--pink)}
+.sched{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 20px}
+.sched b{font-family:Jost,sans-serif;font-size:21px;color:var(--cyan);white-space:nowrap}
+.sched div{padding-bottom:16px}
+.sched strong{display:block}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.meta div{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;font-weight:600}
+.meta span{display:block;color:var(--mute);font-size:12px}
+.warn{background:rgba(255,63,164,.12);color:#ffd0e8;border:1px solid rgba(255,63,164,.35);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0}
+.info{background:rgba(42,209,239,.1);border:1px solid rgba(42,209,239,.35);border-radius:14px;padding:12px 14px;font-size:14px}
+.ph{display:flex;gap:16px;align-items:center}
+.ph svg.av{border:3px solid #fff;border-radius:50%;flex:none}
+.ph h1{font-size:28px}
+.ph p{margin:2px 0;font-size:14px;color:var(--mute)}
+.ver{display:inline-block;font-size:13px;font-weight:700;color:var(--ok)}
+.ver.u{color:#ff9fd0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.stats div{background:var(--bg);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--mute);font-weight:600}
+.stats b{display:block;font-family:Jost,sans-serif;font-size:22px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.h3{font-size:16px;margin:20px 0 8px}
+.graph{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px}
+.graph svg{display:block;width:100%;max-width:460px;height:auto;margin:auto}
+.bdg{display:flex;flex-wrap:wrap;gap:12px}
+.bdg div{width:80px;text-align:center;font-size:12px;font-weight:700;color:var(--mute);line-height:1.25}
+.bdg svg{display:block;margin:0 auto 4px}
+.bdg .off{opacity:.3}
+.wip{background:var(--bg);border-radius:14px;padding:12px;margin-top:14px;font-size:14px}
+.wip b{display:block}
+.pbar{height:12px;border-radius:12px;background:var(--soft);overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .3s}
+.fl{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;padding-block:18px 40px}
+.fl aside{position:sticky;top:88px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px}
+.fl aside .chips{flex-direction:column;align-items:stretch;margin-top:0}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+select,.inp,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:100px;resize:vertical}
+.inp[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ff5a7a}
+.err{color:#ff7a95;font-size:14px;font-weight:600;margin:4px 0 0}.err:empty{display:none}
+.fld{margin-bottom:12px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px}
+.chk i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}
+.chk .ok i{background:var(--ok);border-color:var(--ok);color:var(--navy)}
+.wa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:linear-gradient(120deg,rgba(37,211,102,.16),rgba(23,21,76,.85));border:1px solid rgba(37,211,102,.45);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.wa .wi{width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.wa b{display:block}
+.wa p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.wa.no{background:var(--surf);border-color:var(--line)}
+.wa.no .wi{background:var(--soft)}
+.qr{display:block;width:180px;height:180px;margin:14px auto;background:#fff;border-radius:14px;padding:10px}
+.wl{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere;text-align:center}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+.pki{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 16px;min-height:50px;font-size:15px}
+.pki:last-child{border-bottom:0}
+.pki i{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.pki.on{color:var(--mute);text-decoration:line-through}
+.pki.on i{background:var(--pink);border-color:var(--pink);color:#fff}
+.srch{margin-top:20px}
+.thl{display:grid;gap:4px}
+.thl b{font-size:16px}
+.thl .mu{display:flex;align-items:center;gap:6px;font-size:13px}
+.cnt{text-align:center;font-size:12px;color:var(--mute);min-width:74px}
+.cnt b{display:block;font-family:Jost,sans-serif;font-size:22px;color:var(--ink)}
+.q{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.q p{margin:12px 0 0;font-size:16px}
+.ans{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.ans.best{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.ans.mine{border-color:var(--cyan)}
+.ans p{margin:10px 0 12px}
+.ah{display:flex;align-items:center;gap:10px;font-size:14px}
+.ah b{display:block}
+.ah .r{margin-left:auto}
+.help{border:1.5px solid var(--line);background:none;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;min-height:36px}
+.help.on{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.typ{color:var(--mute);font-size:13px;font-style:italic}
+.tv{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:22px}
+.tvh{display:flex;align-items:center;gap:16px}
+.tvi{flex:none;width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,var(--pink),var(--vio));display:grid;place-items:center}
+.tvi svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tv h2{font-size:26px;margin-top:4px}
+.tv p{font-size:17px;margin:16px 0 18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:none;font-size:13px;font-weight:700}
+.dots .on{background:var(--pink);border-color:var(--pink)}
+.dots .ok{border-color:var(--ok);color:var(--ok)}
+.sl{list-style:none;padding:4px 16px;margin:0}
+.sl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sl li:last-child{border-bottom:0}
+.sl i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.sl .ok i{background:var(--ok);color:var(--navy)}
+.phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.phs div{background:var(--surf);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.phs span{display:block;color:var(--mute);font-weight:500}
+.cm{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cm:last-child{border-bottom:0}
+.conv{display:flex;align-items:center;gap:12px}
+.conv .ud{width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}
+.chat{background:var(--surf);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.chh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.msgs{padding:16px;display:grid;gap:10px;min-height:320px;align-content:start}
+.bub2{max-width:78%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:var(--soft);font-size:15px}
+.bub2.mine{justify-self:end;background:linear-gradient(135deg,var(--pink),var(--vio));border-radius:18px 18px 4px 18px}
+.bub2 small{display:block;font-size:12px;opacity:.75;margin-top:2px}
+.chi{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line)}
+.chi .inp{flex:1}
+.ft{background:#07061f;color:#d9dcff;margin-top:56px;padding-block:40px 28px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px}
+.ft h3{font-family:Figtree,sans-serif;font-size:15px;color:#fff;margin-bottom:8px}
+.ft a,.ft p,.ft button.fl2{display:block;margin:0 0 6px;color:#d9dcff;background:none;border:0;padding:0;text-align:left;font-size:14px}
+.ft .logo{color:#fff;margin-bottom:10px}
+.ft .logo b{color:var(--pink)!important}
+.ft .sm{border-top:1px solid #2a2f78;margin-top:24px;padding-top:16px;font-size:13px}
+.lgb{min-height:calc(100vh - 69px);display:grid;align-items:center;padding-block:32px}
+.lcard{background:var(--surf2);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px;box-shadow:0 18px 40px rgba(5,8,60,.35);display:grid;gap:6px}
+.lcard h2{font-size:26px;margin-bottom:8px}
+.dk{display:inline-block;background:rgba(42,209,239,.14);color:var(--cyan);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:8px 0}
+.agree input{width:22px;height:22px;flex:none;accent-color:var(--pink)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;font-weight:700;margin:6px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.ov{position:fixed;inset:0;background:rgba(5,4,25,.7);display:grid;place-items:center;z-index:40;padding:16px}
+.ov[hidden]{display:none}
+.sheet{background:var(--surf2);border:1px solid var(--line);width:min(560px,100%);border-radius:24px;padding:24px;max-height:92vh;overflow-y:auto}
+.sheet h2{font-size:23px;margin-bottom:4px}
+.sheet .ctx{font-size:14px;color:var(--mute);margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:15px;min-height:46px}
+.opt input{width:20px;height:20px;accent-color:var(--pink)}
+.priv{font-size:13px;color:var(--mute);margin:0 0 14px}
+.done{text-align:center;padding:6px 0}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--ok);color:var(--navy);display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+.done .ok svg{stroke:currentColor}
+.done p{color:var(--mute);font-size:15px}
+.rsteps{display:flex;gap:6px;margin:4px 0 16px}
+.rsteps span{flex:1;height:6px;border-radius:6px;background:var(--soft)}
+.rsteps .on{background:linear-gradient(90deg,var(--pink),var(--vio))}
+.rules{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.rules li{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.rules b{display:block;font-size:15px;color:var(--ink)}
+.rules i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--cyan);display:grid;place-items:center;font:800 14px Jost,sans-serif;font-style:normal}
+.avp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.avp button{border:3px solid transparent;border-radius:50%;padding:0;background:none;line-height:0}
+.avp button.on{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(42,209,239,.3)}
+.avp svg{width:100%;height:auto}
+.toast{position:fixed;left:50%;bottom:24px;width:min(440px,calc(100% - 32px));transform:translate(-50%,10px);background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:50;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.dbtn{position:fixed;left:16px;bottom:16px;z-index:30;background:rgba(255,255,255,.92);color:var(--navy);border:0;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;min-height:40px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.demo{position:fixed;left:16px;bottom:66px;z-index:30;width:min(340px,calc(100% - 32px));max-height:calc(100vh - 100px);overflow-y:auto;background:#1d1a62;border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.demo[hidden]{display:none}
+.demo h2{font-size:18px;margin-bottom:4px}
+.demo p{font-size:13px;opacity:.8;margin:0 0 12px}
+.demo h3{font-family:Figtree,sans-serif;font-size:14px;margin:16px 0 8px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.steps button,.qk button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 10px;min-height:44px;color:#fff;font-size:14px}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:13px}
+.steps .now{background:#fff;color:var(--navy)}
+.steps .now b{background:var(--pink);color:#fff}
+.steps .done b{background:var(--ok);color:var(--navy)}
+.qk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qk button{min-height:40px;font-size:13px}
+.tog{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:600;font-size:14px}
+.tog input{width:20px;height:20px;accent-color:var(--pink)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;background:var(--fc)}
+.demo .reset{background:none;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;margin-top:14px;font-size:14px}
+[data-f=k]{--fc:#14a868}[data-f=s]{--fc:#e07a00}[data-f=v]{--fc:#8a8fb3}
+.leg [data-k]{--fc:#2fd08a}.leg [data-s]{--fc:#ffa53d}.leg [data-v]{--fc:#c4c7e6}
+.lab [data-f]{position:relative;outline:2px dashed var(--fc);outline-offset:2px}
+.lab [data-f]::after{position:absolute;top:-9px;right:-2px;font:700 11px/1 Figtree,sans-serif;background:var(--fc);color:#fff;padding:3px 6px;border-radius:99px;z-index:5;pointer-events:none;white-space:nowrap}
+.lab [data-f=k]::after{content:"klickbar"}.lab [data-f=s]::after{content:"simuliert"}.lab [data-f=v]::after{content:"nur visuell"}
+@media(max-width:1020px){.nav a{padding:8px 7px;font-size:14px}.meav span:not(.btn){display:none}.how,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.next{grid-template-columns:auto minmax(0,1fr)}.next .cdn{grid-column:1/-1}}
+@media(max-width:860px){
+.nav{display:none}.hr{gap:10px}.logo{margin-right:auto}
+.nav2{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,12px) 10px}
+.nav2 a{flex:none;padding:7px 12px;border-radius:99px;font-weight:700;font-size:14px;background:var(--soft)}
+.nav2 .on{background:var(--cyan);color:var(--navy)}
+.hero,.two,.side,.side.l,.fl,.pk{grid-template-columns:minmax(0,1fr)}
+.stick,.fl aside{position:static}
+.fl aside .chips{flex-direction:row}
+.cg{grid-template-columns:minmax(0,1fr)}.gb{justify-items:start}
+.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.how,.meta,.tiles{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:80px minmax(0,1fr);gap:14px}.cd b{font-size:20px}.date b{font-size:26px}.next{grid-template-columns:minmax(0,1fr)}.next .btn{width:100%}.cdn span{min-width:0;flex:1}.cdn{width:100%}.sheet{padding:18px}.ov{place-items:end center;padding:0}.sheet{border-radius:24px 24px 0 0}.dbtn{bottom:12px;left:12px}.phs{grid-template-columns:repeat(2,minmax(0,1fr))}.wa{grid-template-columns:auto minmax(0,1fr)}.wa .btn{grid-column:1/-1}.bub2{max-width:90%}.avp{grid-template-columns:repeat(3,minmax(0,1fr))}.tkt{left:70%;font-size:11px;padding:6px 8px}.tkt b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}.toast,.pbar i,a.card,.tc,.crow,.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="in hr">
+    <a class="logo" href="#start"><i>✦</i><span>Cos<b>Hub</b></span></a>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
+    <div class="tools">
+      <div class="lang" id="lang"></div>
+      <a class="ib" href="#postfach" data-f="s" id="mail"></a>
+      <a class="meav" href="#ich" data-f="k" id="me"></a>
+    </div>
+  </div>
+  <nav class="nav2" id="nav2" aria-label="Navigation mobil"></nav>
+</header>
+<main id="view"></main>
+<footer class="ft" id="foot"></footer>
+<button class="dbtn" id="dbtn" aria-expanded="false" aria-controls="demo">▶ Demo</button>
+<aside class="demo" id="demo" hidden aria-label="Demo-Steuerung"></aside>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WA_LINK=''; // Optional: echten WhatsApp-Einladungslink hier eintragen, z. B. 'https://chat.whatsapp.com/...'
+let LANG='de';try{LANG=localStorage.getItem('coshub-lang')||'de'}catch(_){}
+const tx=(d,f)=>LANG==='fr'?f:d;
+const tr=a=>Array.isArray(a)?a[LANG==='fr'?1:0]:a;
+const nm=s=>s.replace(/\{n\}/g,M.kai.n);
+
+/* ================= Daten (alles fiktiv) ================= */
+const C=[
+ {id:'saentis',n:'Säntis Cosplay Treff',c:['St. Gallen','Saint-Gall'],reg:'de',d:'30',m:['Jan','janv.'],mo:['Januar','janvier'],y:'2027',lang:'DE',size:['Community-Treffen','Rencontre de la communauté'],col:'#8b4dff',go:34,at:'2027-01-30T10:00:00+01:00',info:['Kleines Treffen der Community: Build Night am Vorabend, Fotospaziergang im Stadtpark und zusammen Znacht essen.','Petite rencontre de la communauté : Build Night la veille, balade photo au parc et souper ensemble.']},
+ {id:'aare',n:'Aare Anime Con',c:['Bern','Berne'],reg:'de',d:'13',d2:'14',m:['Mär','mars'],mo:['März','mars'],y:'2027',lang:'DE',size:['grosse Con','grande convention'],col:'#3b4cff',go:126,at:'2027-03-13T09:00:00+01:00',info:['Zwei Tage mit Cosplay-Wettbewerb, Workshops, Händlerhalle und einem eigenen Fotobereich im Messezentrum.','Deux jours avec concours cosplay, ateliers, marché et espace photo au centre d’expositions.']},
+ {id:'leman',n:'Léman Manga Fest',c:['Lausanne','Lausanne'],reg:'fr',d:'24',d2:'25',m:['Apr','avr.'],mo:['April','avril'],y:'2027',lang:'FR / DE',size:['grosse Con','grande convention'],col:'#e0308a',go:88,at:'2027-04-24T09:00:00+02:00',info:['Zweisprachige Con am See mit Catwalk, Manga-Markt und Fotospots draussen.','Convention bilingue au bord du lac avec défilé, marché manga et spots photo en plein air.']},
+ {id:'rhein',n:'Rhein Fantasy Days',c:['Basel','Bâle'],reg:'de',d:'5',d2:'6',m:['Jun','juin'],mo:['Juni','juin'],y:'2027',lang:'DE',size:['mittlere Con','convention moyenne'],col:'#0f8fbf',go:61,at:'2027-06-05T09:00:00+02:00',info:['Fantasy und Mittelalter, mit viel Platz für Gruppen und grosse Requisiten.','Fantasy et médiéval, avec beaucoup de place pour les groupes et les grands accessoires.']}
+];
+const KAI0={n:'Kai',h:'@kai.creates',r:['Winterthur','Winterthour'],roles:[['Cosplayer, neu dabei','Cosplayeur, nouveau']],sk:[['Nähen','Couture'],['Perücken','Perruques']],l:['Deutsch, Englisch','allemand, anglais'],age:'18',crews:[],st:[0,0,0],bd:[],wip:null,f:{bg:'#ff8fc7',skin:'#f1c19c',hair:'#2b1d14',style:'messy',acc:['catears'],shirt:'#4cc9f0'},bio:['Seit Herbst dabei. Ich nähe gern und will lernen, wie man Rüstungen baut.','Membre depuis l’automne. J’aime coudre et je veux apprendre à faire des armures.']};
+const M={
+ mika:{n:'Mika',h:'@nachtfalter',r:['Zürich','Zurich'],roles:[['Cosplayerin','Cosplayeuse'],['Crafterin','Crafteuse']],sk:[['Rüstungen aus Foam','Armures en mousse'],['Bemalen','Peinture'],['Perücken stylen','Coiffer des perruques']],l:['Deutsch, Englisch','allemand, anglais'],age:'18',crews:[['Foam Forge ZH','Foam Forge ZH'],['Steampunk Crew Bern','Steampunk Crew Berne']],st:[7,23,2],bd:['Foam-Profi','Hilfsbereit','Con-Veteranin'],wip:[['Steampunk-Flügel für die Aare Anime Con','Ailes steampunk pour l’Aare Anime Con'],70],f:{bg:'#ffd23f',skin:'#f6c9a8',hair:'#8b4dff',style:'long',acc:['goggles'],shirt:'#ff4fa3'},bio:['Ich baue seit vier Jahren Rüstungen und helfe gern bei Foam-Fragen. Gerade suche ich Leute für unsere Steampunk-Gruppe.','Je fabrique des armures depuis quatre ans et j’aide volontiers pour tout ce qui touche à la mousse. Je cherche du monde pour notre groupe steampunk.']},
+ lea:{n:'Léa',h:'@lumiere',r:['Lausanne','Lausanne'],roles:[['Fotografin','Photographe']],sk:[['Con-Shootings','Shootings en convention'],['Licht','Lumière'],['Bildbearbeitung','Retouche']],l:['Französisch, Deutsch','français, allemand'],age:'18',crews:[['Shooting Collective Romandie','Shooting Collective Romandie']],st:[12,9,1],bd:['Fotografin','Romandie-Brücke'],wip:null,f:{bg:'#ff9fd0',skin:'#8a5536',hair:'#24182b',style:'curly',acc:['earrings'],shirt:'#3b4cff'},bio:['Ich fotografiere an Cons in der Romandie und in der Deutschschweiz. Bilder poste ich nur, wenn alle darauf einverstanden sind.','Je photographie dans les conventions en Romandie et en Suisse alémanique. Je ne publie une photo que si tout le monde est d’accord.']},
+ jonas:{n:'Jonas',h:'@kettenhemd',r:['Bern','Berne'],roles:[['Crafter','Crafteur']],sk:[['3D-Druck','Impression 3D'],['Requisiten','Accessoires'],['Lackieren','Peinture au spray']],l:['Deutsch','allemand'],age:'18',crews:[['Steampunk Crew Bern','Steampunk Crew Berne']],st:[5,31,1],bd:['Prop-Bauer','Hilfsbereit'],wip:[['Zahnrad-Stab, Version 2','Bâton à engrenages, version 2'],45],f:{bg:'#7fd8ff',skin:'#eab28c',hair:'#c8642a',style:'short',acc:['beard','glasses'],shirt:'#3ddc97'},bio:['Ich drucke Requisiten in 3D und zeige gern, wie man die Druckrillen wegbekommt.','J’imprime des accessoires en 3D et je montre volontiers comment faire disparaître les stries.']},
+ sina:{n:'Sina',h:'@sina.sews',r:['St. Gallen','Saint-Gall'],roles:[['Cosplayerin, neu dabei','Cosplayeuse, nouvelle']],sk:[['Nähen','Couture']],l:['Deutsch','allemand'],age:'18',crews:[],st:[1,2,0],bd:['Neu dabei'],wip:[['Zweites Kleid mit Korsett','Deuxième robe avec corset'],30],f:{bg:'#9ff0c8',skin:'#ffd9c4',hair:'#f2c14e',style:'bob',acc:['freckles','bow'],shirt:'#ff8a4c'},bio:['Mein erstes Kostüm ist fertig! Jetzt suche ich jemanden, mit dem ich an meine erste grosse Con gehen kann.','Mon premier costume est terminé ! Je cherche quelqu’un pour aller à ma première grande convention.']},
+ aylin:{n:'Aylin',h:'@aylin.buddy',r:['Basel','Bâle'],roles:[['Buddy','Buddy'],['Moderatorin','Modératrice']],sk:[['Con-Begleitung','Accompagnement'],['Neue willkommen heissen','Accueillir les nouveaux'],['Perücken','Perruques']],l:['Deutsch, Türkisch, Englisch','allemand, turc, anglais'],age:'18',crews:[['Buddy-Team','Équipe Buddy'],['Jugend-Crew Bern (Moderation)','Crew jeunesse Berne (modération)']],st:[3,48,2],bd:['Buddy','Moderation','Hilfsbereit'],wip:null,f:{bg:'#c9b6ff',skin:'#c48a63',hair:'#3a2218',style:'bun',acc:['earrings'],shirt:'#ffd23f'},bio:['Ich begleite Neue an ihre erste Con und moderiere die Jugend-Crew. Schreib mir, wenn du unsicher bist!','J’accompagne les nouveaux à leur première convention et je modère la crew jeunesse. Écris-moi si tu hésites !']},
+ noe:{n:'Noé',h:'@noe_cos',r:['Fribourg','Fribourg'],roles:[['Cosplayer','Cosplayeur']],sk:[['Make-up','Maquillage'],['Nähen','Couture']],l:['Französisch, Deutsch','français, allemand'],age:'U18',crews:[['Jugend-Crew Bern (moderiert)','Crew jeunesse Berne (modérée)']],st:[2,4,1],bd:['Neu dabei'],wip:null,f:{bg:'#ffc59e',skin:'#a5694a',hair:'#2a2a33',style:'messy',acc:[],shirt:'#8b4dff'},bio:['Jugendprofil: Kontakt nur über die moderierte Jugend-Crew.','Profil jeunesse : contact uniquement via la crew jeunesse modérée.']},
+ kai:JSON.parse(JSON.stringify(KAI0))
+};
+const AVP=[KAI0.f,{bg:'#ffd23f',skin:'#ffd9c4',hair:'#ff4fa3',style:'long',acc:['bow'],shirt:'#3b4cff'},{bg:'#7fd8ff',skin:'#8a5536',hair:'#1d1b2f',style:'curly',acc:['glasses'],shirt:'#ffd23f'},{bg:'#9ff0c8',skin:'#eab28c',hair:'#6b3b1f',style:'short',acc:['freckles'],shirt:'#ff8a4c'},{bg:'#c9b6ff',skin:'#c48a63',hair:'#4cc9f0',style:'bob',acc:['earrings'],shirt:'#3ddc97'},{bg:'#ffc59e',skin:'#f6c9a8',hair:'#3a2218',style:'bun',acc:['goggles'],shirt:'#8b4dff'}];
+const TY={Gruppencosplay:['Gruppenkostüm','Groupe'],Begleitung:['Begleitung','Accompagnement'],Fotoshooting:['Fotoshooting','Shooting photo']};
+const G0=[
+ {id:'g1',con:'aare',by:'mika',ty:'Gruppencosplay',t:['Steampunk-Gruppe sucht noch 2 Leute','Le groupe steampunk cherche encore 2 personnes'],w:['Sa 13.3., 9 Uhr','sam. 13.3, 9h'],o:['Haupteingang','Entrée principale'],p:['2 von 5 Plätzen frei','2 places sur 5 libres'],i:3,x:['Wir gehen als eigene Steampunk-Gruppe, ohne Figur aus einem Anime oder Game. Dein Kostüm darf ganz einfach sein. Am Freitag bauen wir zusammen an der Build Night.','On y va comme groupe steampunk, sans personnage d’un anime ou d’un jeu. Ton costume peut être très simple. Vendredi, on bricole ensemble à la Build Night.']},
+ {id:'g2',con:'aare',by:'sina',ty:'Begleitung',t:['Meine erste grosse Con: wer kommt mit?','Ma première grande convention : qui vient avec moi ?'],w:['Sa 13.3., ganzer Tag','sam. 13.3, toute la journée'],o:['Zug ab St. Gallen','Train depuis Saint-Gall'],p:['1 Person','1 personne'],i:1,x:['Ich war noch nie an einer grossen Con und hätte gern jemanden dabei, der sich auskennt. Zusammen Zug fahren wäre super.','Je ne suis jamais allée à une grande convention et j’aimerais y aller avec quelqu’un qui connaît. Prendre le train ensemble serait génial.']},
+ {id:'g3',con:'aare',by:'lea',ty:'Fotoshooting',t:['Freie Slots im Fotobereich','Créneaux libres dans l’espace photo'],w:['So 14.3., 10–15 Uhr','dim. 14.3, 10h–15h'],o:['Fotobereich, Halle 2','Espace photo, halle 2'],p:['4 Slots frei','4 créneaux libres'],i:5,x:['20 Minuten pro Slot, die Bilder bekommst du innert einer Woche. Es kostet nichts, ich freue mich einfach über eine Erwähnung.','20 minutes par créneau, tu reçois les photos dans la semaine. C’est gratuit, une mention me fait plaisir.']},
+ {id:'g4',con:'aare',by:'noe',ty:'Gruppencosplay',u:1,t:['Jugend-Crew sucht Mitglieder (unter 18)','La crew jeunesse cherche des membres (moins de 18 ans)'],w:['So 14.3.','dim. 14.3'],o:['Jugend-Treffpunkt','Point de rencontre jeunesse'],p:['moderiert','modéré'],i:2,x:['Gruppe für alle unter 18. Anfragen schaut zuerst die Moderation an.','Groupe pour les moins de 18 ans. Les demandes passent d’abord par la modération.']},
+ {id:'g5',con:'leman',by:'lea',ty:'Begleitung',t:['Fahrgemeinschaft ab Fribourg','Covoiturage depuis Fribourg'],w:['Sa 24.4., 8.15 Uhr','sam. 24.4, 8h15'],o:['Bahnhof Fribourg','Gare de Fribourg'],p:['3 Plätze','3 places'],i:2,x:['Wir fahren zusammen nach Lausanne. Im Kofferraum hat es Platz für Requisiten.','On va ensemble à Lausanne. Il y a de la place dans le coffre pour les accessoires.']},
+ {id:'g6',con:'rhein',by:'jonas',ty:'Gruppencosplay',t:['Requisiten-Team für eine Fantasy-Gruppe','Équipe accessoires pour un groupe fantasy'],w:['Sa 5.6.','sam. 5.6'],o:['Halle 1','Halle 1'],p:['3 Plätze frei','3 places libres'],i:4,x:['Wir bauen zusammen die Requisiten für eine eigene Fantasy-Gruppe. Ein 3D-Drucker ist vorhanden.','On fabrique ensemble les accessoires de notre groupe fantasy. Une imprimante 3D est disponible.']},
+ {id:'g7',con:'saentis',by:'aylin',ty:'Begleitung',t:['Ich hole dich am Bahnhof ab','Je viens te chercher à la gare'],w:['Sa 30.1., 14 Uhr','sam. 30.1, 14h'],o:['Bahnhof St. Gallen','Gare de Saint-Gall'],p:['4 Plätze','4 places'],i:1,x:['Neu dabei? Ich hole dich am Bahnhof ab und stelle dich der Gruppe vor.','Tu débutes ? Je viens te chercher à la gare et je te présente au groupe.']}
+];
+const CATS=['Rüstung','Requisiten','Nähen','Perücken','Fotografie'];
+const CN={'Alle':['Alle','Tous'],'Rüstung':['Rüstung','Armure'],'Requisiten':['Requisiten','Accessoires'],'Nähen':['Nähen','Couture'],'Perücken':['Perücken','Perruques'],'Fotografie':['Fotografie','Photo'],'Con-Tipps':['Con-Tipps','Conseils convention']};
+const KIND={'Rüstung':'helmet','Requisiten':'sword','Nähen':'dress','Perücken':'wig','Fotografie':'photo'};
+const B0=[
+ {id:'b1',by:'mika',t:['Steampunk-Fliegerhelm','Casque d’aviateur steampunk'],cat:'Rüstung',k:'helmet',c:'#8b4dff',l:41,time:['28 Std.','28 h'],desc:['Helm aus 5 mm EVA-Foam. Die Brille habe ich mit Messingfarbe auf alt gemacht, die Gläser sind eingefärbter Kunststoff.','Casque en mousse EVA de 5 mm. J’ai vieilli les lunettes avec de la peinture laiton, les verres sont en plastique teinté.'],mat:[['EVA-Foam 5 mm','Mousse EVA 5 mm'],['Kontaktkleber','Colle contact'],['Plasti Dip','Plasti Dip'],['Acrylfarbe Messing','Acrylique laiton']]},
+ {id:'b2',by:'jonas',t:['Zahnrad-Zauberstab','Baguette à engrenages'],cat:'Requisiten',k:'staff',c:'#4cc9f0',l:28,time:['16 Std.','16 h'],desc:['In vier Teilen gedruckt und mit einem Metallstab verstärkt. Im Kristall steckt ein kleines LED-Licht.','Imprimée en quatre parties et renforcée par une tige en métal. Une petite LED est cachée dans le cristal.'],mat:[['PLA','PLA'],['Füller-Spray','Apprêt en spray'],['Goldlack','Laque dorée'],['LED mit Knopfzelle','LED avec pile bouton']]},
+ {id:'b3',by:'lea',t:['Porträt im Abendlicht','Portrait au coucher du soleil'],cat:'Fotografie',k:'photo',c:'#ff8a4c',l:56,time:['1 Shooting','1 shooting'],desc:['Kurz vor Sonnenuntergang aufgenommen, nur mit Handy und einer kleinen Lampe. Gepostet mit Einverständnis.','Prise juste avant le coucher du soleil, avec un téléphone et une petite lampe. Publiée avec accord.'],mat:[['Handy','Téléphone'],['LED-Lampe','Lampe LED'],['Reflektor','Réflecteur']]},
+ {id:'b4',by:'aylin',t:['Flügel mit Leuchtkanten','Ailes lumineuses'],cat:'Requisiten',k:'wing',c:'#3b4cff',l:33,time:['35 Std.','35 h'],desc:['Leichtes Gestell aus PVC-Rohr, Federn aus dünnem Foam und ein LED-Streifen an den Kanten. Der Akku steckt im Rucksack.','Structure légère en tube PVC, plumes en mousse fine et bande LED sur les bords. La batterie est dans le sac à dos.'],mat:[['PVC-Rohr','Tube PVC'],['EVA-Foam 2 mm','Mousse EVA 2 mm'],['LED-Streifen','Bande LED'],['Powerbank','Batterie externe']]},
+ {id:'b5',by:'mika',t:['Maske aus Worbla','Masque en Worbla'],cat:'Rüstung',k:'mask',c:'#ff4fa3',l:19,time:['9 Std.','9 h'],desc:['Worbla über eine Form aus Foam gezogen, grundiert und mit Glitzerlack versiegelt.','Worbla formé sur une base en mousse, apprêté puis verni avec une laque pailletée.'],mat:[['Worbla','Worbla'],['Gesso','Gesso'],['Glitzerlack','Laque pailletée']]},
+ {id:'b6',by:'sina',t:['Mein erstes Kleid','Ma première robe'],cat:'Nähen',k:'dress',c:'#ffd23f',l:24,time:['22 Std.','22 h'],desc:['Ein Grundschnitt, den ich selbst angepasst habe. Unten am Saum ist eine Rüsche in Wellenform.','Un patron de base que j’ai adapté moi-même. L’ourlet a un volant ondulé.'],mat:[['Baumwollsatin','Satin de coton'],['Tüll','Tulle'],['Reissverschluss','Fermeture éclair']]},
+ {id:'b7',by:'aylin',t:['Zöpfe mit Volumen','Couettes volumineuses'],cat:'Perücken',k:'wig',c:'#3ddc97',l:37,time:['6 Std.','6 h'],desc:['Hitzebeständige Perücke mit zwei Clip-Zöpfen, mit Haarspray in Form gebracht.','Perruque résistante à la chaleur avec deux couettes à clip, mises en forme à la laque.'],mat:[['Perücke, hitzebeständig','Perruque résistante à la chaleur'],['2 Clip-Zöpfe','2 couettes à clip'],['Haarspray','Laque']]},
+ {id:'b8',by:'jonas',t:['Schwert mit Gravur','Épée gravée'],cat:'Requisiten',k:'sword',c:'#e0308a',l:30,time:['20 Std.','20 h'],desc:['Klinge aus Foam mit Holzkern, die Gravur ist mit dem Lötkolben gemacht. Ohne harte Kanten, also an Cons erlaubt.','Lame en mousse avec âme en bois, gravure au fer à souder. Sans bords durs, donc autorisée en convention.'],mat:[['EVA-Foam 10 mm','Mousse EVA 10 mm'],['Holzleiste','Baguette en bois'],['Lötkolben','Fer à souder'],['Silberfarbe','Peinture argent']]},
+ {id:'b9',by:'mika',t:['Krone aus Thermoplast','Couronne en thermoplastique'],cat:'Rüstung',k:'crown',c:'#b49bff',l:22,time:['7 Std.','7 h'],desc:['Grundform aus Thermoplast. Die Steine sind aus Heissleim gegossen und mit Nagellack eingefärbt.','Base en thermoplastique. Les pierres sont coulées en colle chaude et colorées au vernis à ongles.'],mat:[['Thermoplast','Thermoplastique'],['Heissleim','Colle chaude'],['Nagellack','Vernis à ongles']]}
+];
+const BC0={b1:[{by:'jonas',x:['Die Brille sieht richtig alt aus, mega!','Les lunettes ont l’air vraiment anciennes, trop bien !']},{by:'sina',x:['Wie lange hast du fürs Versiegeln gebraucht?','Ça t’a pris combien de temps pour le vernis ?']}],b4:[{by:'mika',x:['Wie schwer sind die Flügel?','Les ailes pèsent combien ?']}],b3:[{by:'mika',x:['Das Licht ist wunderschön.','La lumière est magnifique.']}]};
+const T=[
+ {id:'t1',by:'mika',t:['Rüstung aus EVA-Foam','Armure en mousse EVA'],k:'helmet',c:'#8b4dff',cat:'Rüstung',lv:['Einsteiger','Débutant'],dur:['3–4 Std.','3–4 h'],mat:[['EVA-Foam 5 mm','Mousse EVA 5 mm'],['Cutter mit neuer Klinge','Cutter avec lame neuve'],['Heissluftföhn','Décapeur thermique'],['Kontaktkleber','Colle contact'],['Plasti Dip oder Flexbond','Plasti Dip ou Flexbond'],['Acrylfarben','Peintures acryliques']],st:[
+  ['ruler',['Schnittmuster machen','Faire le patron'],['Wickle das Körperteil in Frischhaltefolie und Klebeband. Zeichne die Nähte ein und schneide alles auf. So passt die Rüstung später genau.','Enveloppe la partie du corps dans du film alimentaire et du scotch. Dessine les coutures et découpe. Comme ça, l’armure tombera parfaitement.']],
+  ['cut',['Foam zuschneiden','Découper la mousse'],['Übertrage das Muster auf den Foam. Halte den Cutter senkrecht und wechsle die Klinge oft, sonst reisst der Foam.','Reporte le patron sur la mousse. Tiens le cutter bien droit et change souvent de lame, sinon la mousse se déchire.']],
+  ['heat',['Mit Hitze formen','Former à la chaleur'],['Erwärme den Foam mit dem Föhn, bis er weich ist. Dann über Knie, Schüssel oder Arm biegen und abkühlen lassen.','Chauffe la mousse jusqu’à ce qu’elle soit souple. Plie-la sur un genou, un bol ou un bras et laisse refroidir.']],
+  ['glue',['Teile verkleben','Coller les pièces'],['Kontaktkleber dünn auf beide Kanten, 10 bis 15 Minuten trocknen lassen, dann fest zusammendrücken. Am besten draussen arbeiten.','Colle contact en fine couche sur les deux bords, laisse sécher 10 à 15 minutes, puis presse fort. Idéalement dehors.']],
+  ['spray',['Versiegeln','Sceller'],['Drei dünne Schichten Plasti Dip oder Flexbond. Ohne diese Schicht saugt der Foam die Farbe auf.','Trois fines couches de Plasti Dip ou de Flexbond. Sans ça, la mousse boit la peinture.']],
+  ['brush',['Bemalen','Peindre'],['Grundfarbe drauf, dann Schwarz in die Ritzen und sofort wieder abwischen. Kanten mit Metallic-Farbe leicht drüberbürsten.','Couche de base, puis du noir dans les creux que tu essuies tout de suite. Brosse légèrement les bords avec du métallisé.']]]},
+ {id:'t2',by:'aylin',t:['Perücke entwirren und stylen','Démêler et coiffer une perruque'],k:'wig',c:'#3ddc97',cat:'Perücken',lv:['Einsteiger','Débutant'],dur:['1 Std.','1 h'],mat:[['Perückenkopf','Tête à perruque'],['Grober Kamm','Peigne à larges dents'],['Weichspüler und Sprühflasche','Assouplissant et vaporisateur'],['Haarspray mit starkem Halt','Laque extra-forte']],st:[
+  ['comb',['Von unten kämmen','Peigner par le bas'],['Setz die Perücke auf den Kopf und kämme Strähne für Strähne, von den Spitzen nach oben.','Mets la perruque sur la tête et peigne mèche par mèche, en partant des pointes.']],
+  ['spray',['Weichspüler-Mischung','Mélange d’assouplissant'],['Ein Teil Weichspüler auf drei Teile Wasser. Die Knoten einsprühen und kurz warten.','Une part d’assouplissant pour trois parts d’eau. Vaporise les nœuds et attends un peu.']],
+  ['comb',['Nochmals kämmen','Peigner encore'],['Jetzt vorsichtig durchkämmen. Bei Kunsthaar nichts über 120 Grad verwenden.','Peigne doucement. Pour les cheveux synthétiques, jamais plus de 120 degrés.']],
+  ['heat',['In Form bringen','Mettre en forme'],['Mit dem Föhn auf mittlerer Stufe die Strähnen formen und abkühlen lassen.','Avec le sèche-cheveux à puissance moyenne, forme les mèches et laisse refroidir.']],
+  ['check',['Fixieren','Fixer'],['Mit Haarspray fixieren und auf dem Kopf trocknen lassen. Fertig!','Fixe avec la laque et laisse sécher sur la tête. C’est prêt !']]]},
+ {id:'t3',by:'jonas',t:['3D-Drucke schleifen und lackieren','Poncer et peindre des impressions 3D'],k:'staff',c:'#4cc9f0',cat:'Requisiten',lv:['Fortgeschritten','Intermédiaire'],dur:['5 Std.','5 h'],mat:[['Schleifpapier 120 bis 400','Papier de verre 120 à 400'],['Füller-Spray','Apprêt en spray'],['Staubmaske','Masque anti-poussière'],['Acryllack','Laque acrylique']],st:[
+  ['sand',['Grob schleifen','Poncer grossièrement'],['Mit 120er Papier die Rillen wegschleifen. Trag dabei immer eine Maske.','Ponce les stries avec du papier 120. Porte toujours un masque.']],
+  ['spray',['Füller sprühen','Appliquer l’apprêt'],['Zwei Schichten Füller, dazwischen gut trocknen lassen.','Deux couches d’apprêt, bien sécher entre les deux.']],
+  ['sand',['Fein schleifen','Poncer finement'],['Mit 240er und dann 400er Papier schleifen, bis alles glatt ist.','Ponce avec du 240 puis du 400 jusqu’à ce que tout soit lisse.']],
+  ['spray',['Lackieren','Peindre'],['Lieber viele dünne Schichten als eine dicke.','Plusieurs couches fines valent mieux qu’une épaisse.']],
+  ['brush',['Details betonen','Faire ressortir les détails'],['Kanten und Gravuren mit einem feinen Pinsel hervorheben.','Souligne les bords et les gravures avec un pinceau fin.']]]},
+ {id:'t4',by:'lea',t:['Con-Fotos mit dem Handy','Photos de convention au téléphone'],k:'photo',c:'#ff8a4c',cat:'Fotografie',lv:['Einsteiger','Débutant'],dur:['30 Min.','30 min'],mat:[['Handy','Téléphone'],['Kleine LED-Lampe (optional)','Petite lampe LED (facultatif)']],st:[
+  ['light',['Gutes Licht suchen','Trouver une bonne lumière'],['Stell die Person ans Fenster oder in den Schatten, nicht in die pralle Mittagssonne.','Place la personne près d’une fenêtre ou à l’ombre, pas en plein soleil de midi.']],
+  ['cam',['Auf Augenhöhe','À hauteur des yeux'],['Fotografier auf Augenhöhe. Bei grossen Kostümen lieber leicht von unten.','Photographie à hauteur des yeux. Pour les grands costumes, plutôt un peu d’en bas.']],
+  ['cam',['Ruhiger Hintergrund','Arrière-plan calme'],['Ein ruhiger Hintergrund lässt das Kostüm wirken. Oft reicht ein Schritt zur Seite.','Un fond calme met le costume en valeur. Souvent, un pas de côté suffit.']],
+  ['check',['Fragen vor dem Posten','Demander avant de publier'],['Zeig die Bilder und frag, ob du sie posten darfst.','Montre les photos et demande si tu peux les publier.']]]}
+];
+const FC=['Rüstung','Nähen','Perücken','Requisiten','Fotografie','Con-Tipps'];
+const TH0=[
+ {id:'f1',cat:'Rüstung',by:'sina',ago:['vor 2 Tagen','il y a 2 jours'],t:['EVA-Foam: welcher Kleber hält wirklich?','Mousse EVA : quelle colle tient vraiment ?'],x:['Bei mir lösen sich die Kanten immer wieder. Ich nehme Heissleim. Was nehmt ihr?','Chez moi, les bords se décollent tout le temps. J’utilise de la colle chaude. Vous prenez quoi ?'],ans:[
+  {by:'mika',best:1,h:12,ago:['vor 2 Tagen','il y a 2 jours'],x:['Für Foam nimmst du Kontaktkleber. Auf beide Seiten dünn auftragen, 10 bis 15 Minuten warten, dann fest drücken. Heissleim nur für kleine Details.','Pour la mousse, prends de la colle contact. Fine couche des deux côtés, attends 10 à 15 minutes, puis presse fort. La colle chaude, seulement pour les petits détails.']},
+  {by:'jonas',h:7,ago:['vor 1 Tag','il y a 1 jour'],x:['Und unbedingt draussen arbeiten oder eine Maske tragen. Das Zeug riecht stark.','Et travaille dehors ou avec un masque. Ça sent très fort.']}]},
+ {id:'f2',cat:'Con-Tipps',by:'sina',ago:['vor 3 Tagen','il y a 3 jours'],t:['Erste Con: was muss ich wissen?','Première convention : ce qu’il faut savoir ?'],x:['Im März gehe ich an meine erste grosse Con. Habt ihr Tipps?','En mars, je vais à ma première grande convention. Vous avez des conseils ?'],ans:[
+  {by:'aylin',best:1,h:15,ago:['vor 3 Tagen','il y a 3 jours'],x:['Nimm genug Wasser, Snacks und ein kleines Notfall-Set mit. Mach Pausen und macht vorher einen Treffpunkt ab. Am Samstag um 12 Uhr treffen wir uns beim Haupteingang.','Prends assez d’eau, des en-cas et un petit kit d’urgence. Fais des pauses et fixez un point de rendez-vous. Samedi à 12h, on se retrouve à l’entrée principale.']},
+  {by:'mika',h:6,ago:['vor 2 Tagen','il y a 2 jours'],x:['Bequeme Schuhe zum Wechseln! Und schau dir die Packliste auf der Con-Seite an.','Des chaussures confortables de rechange ! Et regarde la liste à emporter sur la page de la convention.']}]},
+ {id:'f3',cat:'Fotografie',by:'jonas',ago:['vor 5 Tagen','il y a 5 jours'],t:['Fotos von anderen posten: darf ich das?','Publier des photos des autres : j’ai le droit ?'],x:['Ich habe an der letzten Con viele Leute fotografiert. Darf ich die Bilder einfach posten?','J’ai photographié plein de gens à la dernière convention. Je peux publier les photos comme ça ?'],ans:[
+  {by:'lea',best:1,h:11,ago:['vor 5 Tagen','il y a 5 jours'],x:['Frag immer zuerst. Auf CosHub geht ein Foto erst online, wenn alle darauf zugestimmt haben.','Demande toujours avant. Sur CosHub, une photo n’est publiée que si toutes les personnes ont dit oui.']},
+  {by:'aylin',h:9,ago:['vor 4 Tagen','il y a 4 jours'],x:['Bei Leuten unter 18 braucht es zusätzlich das Okay der Eltern.','Pour les moins de 18 ans, il faut en plus l’accord des parents.']}]},
+ {id:'f4',cat:'Perücken',by:'mika',ago:['vor 1 Woche','il y a 1 semaine'],t:['Perücke nach der Con total verknotet','Perruque toute emmêlée après la convention'],x:['Nach zwei Tagen Con ist meine lange Perücke voller Knoten. Kann man die noch retten?','Après deux jours de convention, ma longue perruque est pleine de nœuds. On peut encore la sauver ?'],ans:[
+  {by:'aylin',h:8,ago:['vor 6 Tagen','il y a 6 jours'],x:['Fast immer! Im Showcase gibt es ein Tutorial dazu. Schritt 2 mit Weichspüler hilft enorm.','Presque toujours ! Il y a un tuto dans le Showcase. L’étape 2 avec l’assouplissant aide énormément.']}]},
+ {id:'f5',cat:'Nähen',by:'sina',ago:['vor 1 Woche','il y a 1 semaine'],t:['Welche Nähmaschine für den Anfang?','Quelle machine à coudre pour débuter ?'],x:['Ich will mehr selber nähen. Reicht eine günstige Maschine?','Je veux coudre plus moi-même. Une machine bon marché suffit ?'],ans:[
+  {by:'lea',h:4,ago:['vor 6 Tagen','il y a 6 jours'],x:['Für den Anfang reicht ein einfaches Modell mit Gerad- und Zickzackstich. Wichtig ist, dass es auch dicke Stoffe schafft.','Pour commencer, un modèle simple avec point droit et zigzag suffit. L’important, c’est qu’il passe les tissus épais.']}]},
+ {id:'f6',cat:'Requisiten',by:'jonas',ago:['vor 2 Wochen','il y a 2 semaines'],t:['Waffen-Requisiten an Cons: was ist erlaubt?','Fausses armes en convention : qu’est-ce qui est permis ?'],x:['Gibt es Regeln für Schwerter und Stäbe an Schweizer Cons?','Il y a des règles pour les épées et les bâtons dans les conventions suisses ?'],ans:[
+  {by:'aylin',best:1,h:10,ago:['vor 2 Wochen','il y a 2 semaines'],x:['Jede Con hat eigene Regeln. Meistens gilt: keine echten Waffen, keine harten Spitzen, alles aus Foam oder Kunststoff. Am besten vorher auf der Website der Con nachschauen.','Chaque convention a ses règles. En général : pas de vraies armes, pas de pointes dures, tout en mousse ou en plastique. Le mieux est de vérifier sur le site de la convention.']}]}
+];
+const REPLY={mika:['Hi {n}! Cool, dass du mitmachst. Komm am Freitag an die Build Night, dann schauen wir zusammen dein Kostüm an.','Salut {n} ! Super que tu participes. Viens à la Build Night vendredi, on regardera ton costume ensemble.'],sina:['Oh wie schön, danke! Wollen wir zusammen ab Zürich Zug fahren?','Oh trop bien, merci ! On prend le train ensemble depuis Zurich ?'],lea:['Gern! Ich habe dir den Slot um 11.20 Uhr reserviert. Bring ruhig ein Accessoire mit.','Avec plaisir ! Je t’ai réservé le créneau de 11h20. N’hésite pas à apporter un accessoire.'],jonas:['Willkommen im Team! Hast du schon mal geschliffen? Sonst zeig ich es dir.','Bienvenue dans l’équipe ! Tu as déjà poncé ? Sinon, je te montre.'],aylin:['Danke für deine Anfrage! Ich habe sie angeschaut und an die Gruppe weitergeleitet.','Merci pour ta demande ! Je l’ai regardée et transmise au groupe.']};
+const SMALL=[['Klingt gut!','Ça marche !'],['Super, bis bald!','Super, à bientôt !'],['Ich melde mich, sobald ich mehr weiss.','Je te redis dès que j’en sais plus.'],['Haha, genau. Bis Freitag!','Haha, exactement. À vendredi !']];
+const PACK=[['Kostüm, Perücke und Requisiten','Costume, perruque et accessoires'],['Notfall-Set: Heissleim, Sicherheitsnadeln, Tape','Kit d’urgence : colle chaude, épingles, scotch'],['Bequeme Schuhe zum Wechseln','Chaussures confortables de rechange'],['Powerbank und Ladekabel','Batterie externe et câble'],['Wasser und Snacks','Eau et en-cas'],['Ticket und ID','Billet et pièce d’identité'],['Abschminktücher','Lingettes démaquillantes'],['Tasche für Prints und Trades','Sac pour les prints et les échanges']];
+const BADGES=['Neu dabei','Neugierig','Hilfsbereit','Tutorial-Profi','Crew-Mitglied','Showcase-Star','Bereit für die Con'];
+const BN={'Neu dabei':'Nouveau','Neugierig':'Curieux','Hilfsbereit':'Serviable','Tutorial-Profi':'Pro des tutos','Crew-Mitglied':'Membre d’une crew','Showcase-Star':'Star du Showcase','Bereit für die Con':'Prêt pour la convention','Foam-Profi':'Pro de la mousse','Con-Veteranin':'Vétérane des conventions','Fotografin':'Photographe','Romandie-Brücke':'Pont avec la Romandie','Prop-Bauer':'Fabricant d’accessoires','Buddy':'Buddy','Moderation':'Modération'};
+const bn=b=>LANG==='fr'?(BN[b]||b):b;
+const RULES=[[['Sei freundlich','Sois sympa'],['Keine Beleidigungen und keine Sprüche über Körper oder Kostüme. Alle fangen mal an.','Pas d’insultes ni de remarques sur les corps ou les costumes. Tout le monde a commencé un jour.']],[['Fotos nur mit Okay','Photos seulement avec accord'],['Poste Bilder von anderen nur, wenn alle darauf einverstanden sind.','Ne publie des photos des autres que si tout le monde est d’accord.']],[['Quelle angeben','Cite tes sources'],['Teilst du Tutorials oder Ideen von anderen, sag, woher sie kommen.','Si tu partages les tutos ou les idées des autres, indique d’où ils viennent.']],[['Privates bleibt privat','Le privé reste privé'],['Keine Adressen oder Telefonnummern öffentlich posten.','Ne publie pas d’adresses ni de numéros de téléphone.']],[['Unter 18 sind geschützt','Les moins de 18 ans sont protégés'],['Kontakt zu Mitgliedern unter 18 läuft nur über moderierte Gruppen.','Le contact avec les moins de 18 ans passe uniquement par des groupes modérés.']]];
+
+/* ================= Zustand ================= */
+const fresh=()=>({stab:'builds',auth:false,tab:'info',sent:{},acc:{},liked:{},going:{},ft:'Alle',cf:'alle',reg:'alle',sheet:null,done:false,hint:false,pend:null,wa:null,modal:null,mpre:null,pack:{},sc:'Alle',fc:'Alle',q:'',tstep:{},tdone:{},help:{},badges:['Neu dabei'],typing:{},rg:null,newUser:false,
+ conv:{welcome:{with:'aylin',title:['Willkommen!','Bienvenue !'],unread:1,msgs:[{x:['Hallo {n}, willkommen bei CosHub! Ich bin Aylin vom Buddy-Team. Wenn du Fragen zu deiner ersten Con hast, schreib mir einfach.','Salut {n}, bienvenue sur CosHub ! Je suis Aylin de l’équipe Buddy. Si tu as des questions sur ta première convention, écris-moi.'],t:['gestern','hier']}]}}});
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=fresh(),G=clone(G0),B=clone(B0),BC=clone(BC0),TH=clone(TH0),cur='',keep=false,uid=0;
+const con=id=>C.find(c=>c.id===id),ges=id=>G.find(g=>g.id===id),bld=id=>B.find(b=>b.id===id),tut=id=>T.find(t=>t.id===id),thr=id=>TH.find(t=>t.id===id);
+const dr=c=>c.d+(c.d2?'–'+c.d2:'');
+const unread=()=>Object.values(S.conv).reduce((a,c)=>a+c.unread,0);
+const mem=()=>S.auth===true;
+const youth=()=>M.kai.age==='U18';
+
+/* ================= Grafik ================= */
+function face(f,z,x,y){const i='fc'+(uid++),H=f.hair;
+ const back={long:`<path d="M27 46Q24 16 50 15Q76 16 73 46L78 88Q64 84 62 66H38Q36 84 22 88Z" fill="${H}"/>`,bob:`<path d="M27 48Q24 16 50 15Q76 16 73 48L75 68Q64 66 63 60H37Q36 66 25 68Z" fill="${H}"/>`,bun:`<circle cx="50" cy="13" r="11" fill="${H}"/>`,curly:[[28,34,11],[34,22,11],[46,16,12],[60,18,12],[70,28,11],[74,42,9],[26,46,9],[72,54,7],[28,56,7]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${H}"/>`).join(''),short:'',messy:''}[f.style]||'';
+ const front={long:`<path d="M29 42Q29 19 50 19Q71 19 71 42Q66 31 56 30Q52 36 44 31Q34 32 29 42Z" fill="${H}"/>`,bob:`<path d="M29 42Q29 19 50 19Q71 19 71 42Q66 31 56 30Q52 36 44 31Q34 32 29 42Z" fill="${H}"/>`,bun:`<path d="M29 40Q30 20 50 20Q70 20 71 40Q62 29 50 29Q38 29 29 40Z" fill="${H}"/>`,short:`<path d="M29 38Q28 18 50 17Q72 18 71 38Q67 27 57 29Q49 24 41 29Q33 28 29 38Z" fill="${H}"/>`,messy:`<path d="M28 42L29 24L35 28L38 17L45 25L51 14L56 24L64 16L66 27L72 25L71 42Q62 30 50 31Q38 30 28 42Z" fill="${H}"/>`,curly:[[33,29,7],[41,25,7],[50,23,7],[59,25,7],[67,29,7]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${H}"/>`).join('')}[f.style]||'';
+ const a=f.acc||[];
+ const cat=a.includes('catears')?`<path d="M31 31L27 8L45 22Z" fill="${H}" stroke="#1d1b4f" stroke-width="1.5"/><path d="M69 31L73 8L55 22Z" fill="${H}" stroke="#1d1b4f" stroke-width="1.5"/><path d="M32 25L30.5 14L39 21Z" fill="#ff9fc3"/><path d="M68 25L69.5 14L61 21Z" fill="#ff9fc3"/>`:'';
+ const beard=a.includes('beard')?`<path d="M30 46Q31 71 50 72Q69 71 70 46Q66 61 57 62Q50 59 43 62Q34 61 30 46Z" fill="${H}"/>`:'';
+ let top='';
+ if(a.includes('goggles'))top+=`<path d="M29 30h42" stroke="#6b4a1a" stroke-width="3"/><circle cx="42" cy="29" r="7" fill="#ffd23f" stroke="#1d1b4f" stroke-width="1.5"/><circle cx="58" cy="29" r="7" fill="#ffd23f" stroke="#1d1b4f" stroke-width="1.5"/><circle cx="42" cy="29" r="4.5" fill="#4cc9f0"/><circle cx="58" cy="29" r="4.5" fill="#4cc9f0"/><circle cx="40.5" cy="27.5" r="1.3" fill="#fff"/><circle cx="56.5" cy="27.5" r="1.3" fill="#fff"/>`;
+ if(a.includes('glasses'))top+=`<g fill="none" stroke="#1d1b4f" stroke-width="2"><circle cx="42" cy="47" r="6"/><circle cx="58" cy="47" r="6"/><path d="M48 47h4"/></g>`;
+ if(a.includes('freckles'))top+=[[35,52],[38,55],[33,56],[65,52],[62,55],[67,56]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r=".9" fill="#b0623d"/>`).join('');
+ if(a.includes('bow'))top+=`<path d="M66 22l9-6v12zM66 22l-9-6v12z" fill="#ff4fa3" stroke="#1d1b4f" stroke-width="1.2"/><circle cx="66" cy="22" r="2.6" fill="#ff4fa3" stroke="#1d1b4f" stroke-width="1.2"/>`;
+ if(a.includes('earrings'))top+=`<circle cx="30" cy="55" r="2.4" fill="#ffd23f" stroke="#1d1b4f" stroke-width="1"/><circle cx="70" cy="55" r="2.4" fill="#ffd23f" stroke="#1d1b4f" stroke-width="1"/>`;
+ return `<svg class="av" width="${z}" height="${z}" ${x!=null?`x="${x}" y="${y}"`:''} viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${i}"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${i})"><rect width="100" height="100" fill="${f.bg}"/>${back}<path d="M14 104Q16 78 50 76Q84 78 86 104Z" fill="${f.shirt}" stroke="#1d1b4f" stroke-width="1.5"/><path d="M43 60h14v16q-7 4-14 0z" fill="${f.skin}"/><path d="M43 64h14v5q-7 3-14 0z" fill="#000" opacity=".12"/><circle cx="30" cy="47" r="4.5" fill="${f.skin}"/><circle cx="70" cy="47" r="4.5" fill="${f.skin}"/><ellipse cx="50" cy="45" rx="20" ry="23" fill="${f.skin}"/>${cat}${front}${beard}<path d="M38 41q4-2.5 7 0M55 41q4-2.5 7 0" stroke="${H}" stroke-width="2.2" stroke-linecap="round" fill="none"/><ellipse cx="42" cy="47" rx="2.8" ry="3.4" fill="#1d1b2f"/><ellipse cx="58" cy="47" rx="2.8" ry="3.4" fill="#1d1b2f"/><circle cx="43" cy="45.8" r="1" fill="#fff"/><circle cx="59" cy="45.8" r="1" fill="#fff"/><path d="M50 49.5q-2 3.5 1 4.5" stroke="#000" stroke-opacity=".25" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="54" rx="4.5" ry="2.6" fill="#ff6f9f" opacity=".4"/><ellipse cx="64" cy="54" rx="4.5" ry="2.6" fill="#ff6f9f" opacity=".4"/><path d="M44 56Q50 63.5 56 56Z" fill="#7a2b3a"/><path d="M46.5 59.2Q50 61.6 53.5 59.2" fill="#ff8fa3"/>${top}</g></svg>`}
+const av=(id,z,x,y)=>face(M[id].f,z,x,y);
+const star=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s/10})" d="M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z" fill="${f||'#fff'}" stroke="#1d1b4f" stroke-width="1.5"/>`;
+const OBJ={
+ helmet:c=>`<path d="M46 88Q44 34 80 30Q116 34 114 88Z" fill="#fff"/><path d="M80 30Q116 34 114 88H80Z" fill="#e7e2ff"/><rect x="38" y="84" width="84" height="9" rx="4" fill="#ffd23f"/><path d="M80 30v56" stroke="#ffd23f" stroke-width="4"/><path d="M48 60h64" stroke="#7a5a1a" stroke-width="5"/><circle cx="64" cy="60" r="12" fill="#ffd23f"/><circle cx="96" cy="60" r="12" fill="#ffd23f"/><circle cx="64" cy="60" r="8" fill="#4cc9f0"/><circle cx="96" cy="60" r="8" fill="#4cc9f0"/><circle cx="61" cy="57" r="2.5" fill="#fff" stroke="none"/><circle cx="93" cy="57" r="2.5" fill="#fff" stroke="none"/>`,
+ wing:c=>`<path d="M78 94C58 78 36 58 16 26C40 32 58 40 72 56C64 42 60 30 62 14C76 30 82 56 78 94Z" fill="#fff"/><path d="M82 94C102 78 124 58 144 26C120 32 102 40 88 56C96 42 100 30 98 14C84 30 78 56 82 94Z" fill="#e7e2ff"/><path d="M70 72L38 42M74 62L62 28M90 72L122 42M86 62L98 28" stroke="${c}" stroke-width="2.5"/>`,
+ staff:c=>`<path d="M52 106L90 52" stroke="#1d1b4f" stroke-width="10" stroke-linecap="round"/><path d="M52 106L90 52" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/><g transform="translate(94 46)">${[0,45,90,135].map(a=>`<rect x="-3.5" y="-18" width="7" height="36" rx="2" fill="#ffd23f" transform="rotate(${a})"/>`).join('')}<circle r="13" fill="#ffd23f"/><circle r="6" fill="#1d1b4f"/></g><path d="M94 4L104 18L94 30L84 18Z" fill="#4cc9f0"/><path d="M94 4L104 18L94 18Z" fill="#c9f6ff"/>`,
+ mask:c=>`<path d="M38 52Q80 32 122 52Q120 86 95 84Q80 70 65 84Q40 86 38 52Z" fill="#fff"/><ellipse cx="62" cy="60" rx="11" ry="7" fill="#1d1b4f"/><ellipse cx="98" cy="60" rx="11" ry="7" fill="#1d1b4f"/><path d="M44 50q-12-14-4-26M116 50q12-14 4-26" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M80 46q7-9 0-16q-7 7 0 16z" fill="#ff4fa3"/>`,
+ photo:c=>`<g transform="rotate(-6 80 62)"><rect x="38" y="18" width="84" height="88" rx="3" fill="#fff"/><rect x="44" y="24" width="72" height="62" fill="#ff9a6b"/><rect x="44" y="58" width="72" height="28" fill="#ff4fa3"/><circle cx="98" cy="48" r="10" fill="#ffd23f"/><path d="M58 86c0-15 6-22 16-22s16 7 16 22z" fill="#1d1b4f"/><circle cx="74" cy="56" r="9" fill="#1d1b4f"/><path d="M65 52l2-11 6 6 1 0 6-6 2 11z" fill="#1d1b4f"/></g>`,
+ dress:c=>`<path d="M68 22h24l4 28H64z" fill="#fff"/><path d="M64 50h32l24 46q-40 10-80 0z" fill="#fff"/><path d="M62 50h36" stroke="#ff4fa3" stroke-width="6"/><path d="M40 97q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0q7 6 14 0" stroke="#4cc9f0" stroke-width="3.5" fill="none"/>`,
+ wig:c=>`<path d="M74 74h12l4 24H70z" fill="#e7e2ff"/><path d="M58 42Q32 52 38 100Q46 80 60 70Z" fill="#ffb3dc"/><path d="M102 42Q128 52 122 100Q114 80 100 70Z" fill="#ffb3dc"/><ellipse cx="80" cy="54" rx="20" ry="24" fill="#fff"/><path d="M56 58Q54 22 80 22Q106 22 104 58Q98 42 80 42Q62 42 56 58Z" fill="#ffb3dc"/><circle cx="58" cy="44" r="5" fill="#4cc9f0"/><circle cx="102" cy="44" r="5" fill="#4cc9f0"/>`,
+ sword:c=>`<g transform="rotate(-35 80 62)"><path d="M76 4h8l3 72H73z" fill="#fff"/><path d="M80 14v54" stroke="${c}" stroke-width="2.5"/><rect x="58" y="74" width="44" height="8" rx="4" fill="#ffd23f"/><rect x="76" y="82" width="8" height="20" rx="2" fill="#8b4dff"/><circle cx="80" cy="106" r="5.5" fill="#ffd23f"/></g>`,
+ crown:c=>`<path d="M42 88V44l19 18 19-28 19 28 19-18v44z" fill="#ffd23f"/><rect x="42" y="82" width="76" height="10" rx="2" fill="#f0b429"/><circle cx="80" cy="68" r="7" fill="#ff4fa3"/><circle cx="59" cy="72" r="4.5" fill="#4cc9f0"/><circle cx="101" cy="72" r="4.5" fill="#4cc9f0"/>`
+};
+function art(k,c){const i='a'+(uid++);
+ return `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="${i}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".14"/></pattern></defs><radialGradient id="${i}g" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#0d0b3e"/></radialGradient><radialGradient id="${i}h"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><rect width="160" height="120" fill="url(#${i}g)"/><rect width="160" height="120" fill="url(#${i})"/><circle cx="80" cy="58" r="50" fill="url(#${i}h)"/><ellipse cx="80" cy="104" rx="42" ry="5" fill="#000" opacity=".3"/><g stroke="#1d1b4f" stroke-width="2.5" stroke-linejoin="round">${OBJ[k](c)}</g>${star(136,20,7,'#ffd23f')}${star(24,94,5,'#fff')}<circle cx="22" cy="24" r="4" fill="#ff4fa3" stroke="#1d1b4f" stroke-width="1.5"/><rect x="128" y="92" width="14" height="5" rx="2.5" fill="#3ddc97" stroke="#1d1b4f" stroke-width="1.5" transform="rotate(-25 135 94)"/></svg>`}
+const pic=b=>b.img?`<img src="${b.img}" alt="${esc(tr(b.t))}">`:art(b.k,b.c);
+const ICON={pencil:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',cut:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 4M16 16L5 4"/>',heat:'<path d="M3 9h10v6H3z"/><path d="M6 15v5h4v-5"/><path d="M16 7q2 2.5 0 5t0 5M20 7q2 2.5 0 5t0 5"/>',glue:'<path d="M10 3h4v4h-4z"/><path d="M7 7h10l-1 14H8z"/><path d="M10 12h4"/>',brush:'<path d="M14 4l6 6-8 8-6-6z"/><path d="M6 12l-3 9 9-3"/>',spray:'<rect x="6" y="9" width="9" height="12" rx="2"/><path d="M8 9V5h5v4M17 5h1M19 3h1M19 7h1M17 9h1"/>',comb:'<path d="M3 7h18v4H3z"/><path d="M5 11v8M8 11v8M11 11v8M14 11v8M17 11v8M20 11v8"/>',sand:'<path d="M3 14l9-9 9 9-9 7z"/><path d="M8 13l4-4M11 16l4-4"/>',light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',cam:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="14" r="4"/>',check:'<path d="M4 12l5 5L20 6"/>',ruler:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M8 12l2 2M11 9l2 2M14 6l2 2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',crew:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>',spark:'<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',chat:'<path d="M4 5h16v11H10l-6 4z"/><path d="M8 9h8M8 12h5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+const ico=(k,s)=>`<svg viewBox="0 0 24 24" ${s?`width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`:''} aria-hidden="true">${ICON[k]}</svg>`;
+const pv=x=>mem()?x:`<span class="blr">${x}</span><span class="lko">${ico('lock')}<span>${tx('Nur für Mitglieder','Réservé aux membres')}</span></span>`;
+function crowd(){const P=[['mika',34,6,18],['aylin',26,56,1],['jonas',24,68,48],['lea',22,38,58],['sina',18,12,70]];
+ return `<div class="crowd" aria-hidden="true"><i class="cf a"></i><i class="cf b"></i><i class="cf c"></i><i class="cf d"></i><i class="cf e"></i>${P.map(([id,w,x,y])=>`<span class="ppl" style="width:${w}%;left:${x}%;top:${y}%">${av(id,100)}</span>`).join('')}<span class="bub b1">${tx('Wer kommt mit an die Aare Con?','Qui vient à l’Aare Con ?')}</span><span class="bub b2">${tx('Ich bring den Heissleim mit!','J’apporte la colle chaude !')}</span><span class="tkt">Aare Con<b>13.–14.3.</b></span></div>`}
+const waI='<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+function waCard(name,u){return (u||youth())?`<div class="wa no"><span class="wi">${waI}</span><div><b>${tx('Keine WhatsApp-Gruppe für unter 18','Pas de groupe WhatsApp pour les moins de 18 ans')}</b><p>${tx('Ihr schreibt im moderierten CosHub-Chat.','Vous écrivez dans le chat CosHub modéré.')}</p></div></div>`
+ :`<div class="wa" data-f="s"><span class="wi">${waI}</span><div><b>${tx('WhatsApp-Gruppe','Groupe WhatsApp')}: ${esc(name)}</b><p>${tx('Freiwillig, für kurze Absprachen am Con-Tag. Alles Wichtige bleibt auf CosHub.','Facultatif, pour s’organiser le jour J. L’essentiel reste sur CosHub.')}</p></div>${WA_LINK?`<a class="btn wab" href="${WA_LINK}" target="_blank" rel="noopener">${tx('Beitreten','Rejoindre')}</a>`:`<button class="btn wab" data-act="wa" data-id="${esc(name)}">${tx('Beitreten','Rejoindre')}</button>`}</div>`}
+function cd(at){const t=Math.max(0,new Date(at)-Date.now()),D=Math.floor(t/864e5),Hh=Math.floor(t/36e5)%24,Mi=Math.floor(t/6e4)%60,Se=Math.floor(t/1e3)%60,p=n=>String(n).padStart(2,'0');return `<span><b>${D}</b>${tx('Tage','jours')}</span><span><b>${p(Hh)}</b>${tx('Std','h')}</span><span><b>${p(Mi)}</b>Min</span><span><b>${p(Se)}</b>${tx('Sek','s')}</span>`}
+function hexB(t,i,off){const cs=['#ff4fa3','#4cc9f0','#b49bff','#ffd23f','#3ddc97'],c=cs[i%5];return `<div class="${off?'off':''}"><svg width="54" height="60" viewBox="0 0 52 58" aria-hidden="true"><path d="M26 2L49 15V43L26 56L3 43V15Z" fill="${c}" stroke="#1d1b4f" stroke-width="2.5"/><path d="M26 14l3.5 7.5 8 1-6 5.5 1.6 8L26 32l-7.1 4 1.6-8-6-5.5 8-1z" fill="#fff" stroke="#1d1b4f" stroke-width="1.5"/></svg>${bn(t)}</div>`}
+function qr(seed){let s=7;for(const ch of seed)s=(s*31+ch.charCodeAt(0))%2147483647||7;const N=25;let o='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#1d1b4f"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#1d1b4f"/>`;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;s=s*16807%2147483647;if(s%100<46)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#1d1b4f"/>`}
+ return `<svg class="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR">${o}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`}
+
+/* ================= Bausteine ================= */
+function gCard(g){const c=con(g.con),hint=S.hint&&g.id==='g1'&&cur==='con-aare';
+ const st=S.acc[g.id]?`<span class="sent">✓ ${tx('Zusage erhalten','Confirmé')}</span>`:S.sent[g.id]?`<span class="sent">✓ ${tx('Anfrage gesendet','Demande envoyée')}</span>`:tr(g.p)+' · '+g.i+' '+tx('interessiert','intéressés');
+ return `<a class="card${hint?' pulse':''}" href="#gesuch-${g.id}" data-f="k"><div class="top"><span class="pill${g.u?' u':''}">${tr(TY[g.ty])}${g.u?' · U18':''}</span><span>${c.n}</span></div><h3>${tr(g.t)}</h3><p>${tr(g.w)} · ${tr(g.o)}</p><div class="who">${av(g.by,28)}<span>${M[g.by].n}</span><span class="r">${st}</span></div></a>`}
+function bCard(b){const n=b.l+(S.liked[b.id]?1:0);
+ return `<div class="bc"><a class="art" href="#build-${b.id}" data-f="k">${pv(pic(b))}<span class="stk" style="--s:${b.c}">${tr(CN[b.cat])}</span></a><div class="bi"><div><b>${esc(tr(b.t))}</b>${M[b.by].n}</div><button class="like${S.liked[b.id]?' on':''}" data-act="like" data-id="${b.id}" data-f="s" aria-pressed="${!!S.liked[b.id]}" aria-label="${tx('Gefällt mir','J’aime')}">♥ ${n}</button></div></div>`}
+function tCard(t){const s=S.tstep[t.id]||0,dn=S.tdone[t.id];
+ return `<a class="tc" href="#tutorial-${t.id}" data-f="k"><span class="art">${pv(art(t.k,t.c))}<span class="stk" style="--s:#2ad1ef;color:#0a0930">Tutorial</span></span><b>${tr(t.t)}</b><span class="mu">${tr(t.lv)} · ${tr(t.dur)} · ${t.st.length} ${tx('Schritte','étapes')}</span>${dn?`<span class="sent" style="display:block;font-size:13px">✓ ${tx('geschafft','terminé')}</span>`:s?`<div class="pbar"><i style="width:${Math.round(s/t.st.length*100)}%"></i></div>`:''}</a>`}
+function thRow(th){const solved=th.ans.some(a=>a.best);
+ return `<a class="li" href="#thema-${th.id}" data-f="k"><span class="thl"><span><span class="pill">${tr(CN[th.cat])}</span> ${solved?`<span class="pill ok">${tx('gelöst','résolu')}</span>`:''}</span><b>${esc(tr(th.t))}</b><span class="mu">${av(th.by,22)} ${M[th.by].n} · ${tr(th.ago)}</span></span><span class="cnt"><b>${th.ans.length}</b>${tx('Antworten','réponses')}</span></a>`}
+const chip=(a,v,on,l)=>`<button class="chip${on?' on':''}" data-act="${a}" data-id="${v}" data-f="k">${l||v}</button>`;
+function treff(){const R=[[['Fr 19 Uhr','ven. 19h'],['Build Night','Build Night'],['Makerspace beim Bahnhof, Werkzeug ist vorhanden.','Makerspace près de la gare, outils sur place.']],[['Sa 12 Uhr','sam. 12h'],['CosHub-Treffpunkt','Point de rencontre CosHub'],['Beim Haupteingang. Achte auf das pinke Band.','À l’entrée principale. Repère le ruban rose.']],[['Sa 15 Uhr','sam. 15h'],['Gruppenfoto','Photo de groupe'],['Treppe vor Halle 1','Escalier devant la halle 1']]];
+ return `<div class="sched" data-f="v">${R.map(t=>`<b>${tr(t[0])}</b><div><strong>${tr(t[1])}</strong>${tr(t[2])}</div>`).join('')}</div>`}
+function pack(){const n=PACK.filter((_,i)=>S.pack[i]).length,p=Math.round(n/PACK.length*100);
+ return `<div class="pk"><div class="list">${PACK.map((t,i)=>`<button class="pki${S.pack[i]?' on':''}" data-act="pack" data-id="${i}" data-f="k" aria-pressed="${!!S.pack[i]}"><i>${S.pack[i]?'✓':''}</i>${tr(t)}</button>`).join('')}</div><div class="card"><h3 style="margin:0">${tx('Alles dabei?','Tout est prêt ?')}</h3><div class="pbar"><i style="width:${p}%"></i></div><p>${n} ${tx('von','sur')} ${PACK.length} ${tx('eingepackt','dans le sac')}${p===100?tx(' · Los gehts!',' · C’est parti !'):''}</p><p style="margin-top:10px">${tx('Tipp: Das Notfall-Set nie im Auto lassen.','Astuce : ne laisse jamais le kit d’urgence dans la voiture.')}</p></div></div>`}
+function graph(id){const E=[['mika','jonas',['Steampunk Crew Bern','Steampunk Crew Berne']],['mika','lea',['Shooting-Projekt','Projet photo']],['mika','sina',['Foam-Workshop','Atelier mousse']],['aylin','sina',['Buddy-Programm','Programme Buddy']],['aylin','noe',['Jugend-Crew (moderiert)','Crew jeunesse (modérée)']],['lea','jonas',['Rhein Fantasy Days 2026','Rhein Fantasy Days 2026']]];
+ if(id==='kai')Object.keys(S.acc).forEach(g=>{const G1=ges(g);E.push(['kai',(G1.u||youth())?'aylin':G1.by,[tr(G1.t).slice(0,24)+'…',tr(G1.t).slice(0,24)+'…']])});
+ const ed=E.filter(e=>e[0]===id||e[1]===id).map(e=>[e[0]===id?e[1]:e[0],tr(e[2])]);if(!ed.length)return '';
+ const H=Math.max(120,ed.length*58+14),cy=H/2;let s='';
+ ed.forEach((e,i)=>{const y=14+i*58+22;s+=`<path d="M82 ${cy}L170 ${y}" stroke="#4a46a8" stroke-width="2.5"/>`});
+ ed.forEach((e,i)=>{const y=14+i*58;s+=`<a href="#profil-${e[0]}"><circle cx="192" cy="${y+22}" r="24" fill="#fff"/>${av(e[0],44,170,y)}<text x="224" y="${y+18}" font-size="15" font-weight="800" fill="#f6f4ff" font-family="Figtree,sans-serif">${M[e[0]].n}</text><text x="224" y="${y+36}" font-size="12" fill="#b7b3e6" font-family="Figtree,sans-serif">${esc(e[1])}</text></a>`});
+ return `<div class="sec" style="margin-top:0"><h2><span>${tx('Verbindungen','Liens')}</span></h2><span class="mu">${tx('nur für Mitglieder sichtbar','visible par les membres')}</span></div><div class="graph" data-f="k"><svg viewBox="0 0 360 ${H}" role="img" aria-label="${tx('Verbindungen','Liens')}">${s}<circle cx="60" cy="${cy}" r="30" fill="#fff"/>${av(id,56,32,cy-28)}<text x="60" y="${cy+48}" text-anchor="middle" font-size="13" font-weight="800" fill="#f6f4ff" font-family="Figtree,sans-serif">${M[id].n}</text></svg></div>`}
+const PERKS=()=>[tx('Bilder und Builds ansehen','Voir les photos et les builds'),tx('Tutorials Schritt für Schritt','Tutos étape par étape'),tx('Dich für Cons anmelden','T’inscrire aux conventions'),tx('Bei Crews mitmachen','Rejoindre des crews'),tx('Fragen stellen und antworten','Poser des questions et répondre'),tx('Nachrichten schreiben','Envoyer des messages')];
+const LOCK={build:[['Builds ansehen','Voir les builds'],['Fotos und Details aus der Community siehst du nur mit Konto. So schützen wir die Bilder der Leute darauf.','Tu vois les photos et les détails seulement avec un compte. Comme ça, on protège les personnes sur les photos.']],tutorial:[['Tutorials','Tutos'],['Die Tutorials der Community sind für Mitglieder.','Les tutos de la communauté sont réservés aux membres.']],postfach:[['Nachrichten','Messages'],['Nachrichten gibt es nur mit Konto, damit niemand anonym Leute anschreibt.','Les messages sont réservés aux membres, pour que personne n’écrive de façon anonyme.']],chat:[['Nachrichten','Messages'],['Nachrichten gibt es nur mit Konto, damit niemand anonym Leute anschreibt.','Les messages sont réservés aux membres, pour que personne n’écrive de façon anonyme.']],ich:[['Dein Profil','Ton profil'],['Mit Konto bekommst du ein eigenes Profil, sammelst Abzeichen und siehst deine Anfragen.','Avec un compte, tu as ton profil, tu collectionnes des badges et tu vois tes demandes.']]};
+const gbar=()=>S.auth==='guest'?`<div class="gbar"><div class="in">${tx('Du schaust dich gerade als Gast um. Für Bilder, Tutorials, Anmeldungen und Nachrichten brauchst du ein Konto.','Tu visites en tant qu’invité. Pour les photos, les tutos, les inscriptions et les messages, il te faut un compte.')} <button class="lk" data-act="reg">${tx('Kostenlos registrieren','S’inscrire gratuitement')}</button></div></div>`:'';
+
+/* ================= Seiten ================= */
+const P={
+locked(p){const l=LOCK[p]||LOCK.build;return `<div class="in lockp"><div class="bigi">${ico('lock')}</div><h1>${tr(l[0])}: ${tx('nur für Mitglieder','réservé aux membres')}</h1><p class="mu" style="font-size:17px">${tr(l[1])}</p><ul class="perks">${PERKS().map(x=>`<li>${x}</li>`).join('')}</ul><div class="row" style="justify-content:center"><button class="btn" data-act="reg">${tx('Konto erstellen','Créer un compte')}</button><button class="btn w" data-act="loginm">${tx('Einloggen','Se connecter')}</button><a class="btn g" href="#start">${tx('Weiter als Gast','Continuer en invité')}</a></div></div>`},
+login(){return `<section class="lgb"><div class="in hero"><div><span class="tag">${tx('Die Cosplay-Community der Schweiz','La communauté cosplay de Suisse')}</span><h1>${tx('Schön, dass du da bist!','Contents de te voir !')}</h1><p>${tx('Logg dich ein, um Leute für deine nächste Con zu finden, Fragen zu stellen und deine Kostüme zu zeigen.','Connecte-toi pour trouver du monde pour ta prochaine convention, poser des questions et montrer tes costumes.')}</p><div style="max-width:420px">${crowd()}</div></div>
+ <form class="lcard" id="lf" novalidate data-f="s"><h2>${tx('Einloggen','Se connecter')}</h2>
+ <span class="dk">${tx('Demo-Zugang von Kai ist schon ausgefüllt.','L’accès démo de Kai est déjà rempli.')}</span>
+ <label class="lbl" for="em" style="margin-top:8px">${tx('E-Mail','E-mail')}</label><input class="inp" id="em" type="email" value="kai@demo.coshub.example" autocomplete="off">
+ <label class="lbl" for="pw" style="margin-top:6px">${tx('Passwort','Mot de passe')}</label><input class="inp" id="pw" type="password" value="cosplay-demo" autocomplete="off">
+ <p class="err" id="err" role="alert"></p>
+ <label class="agree"><input type="checkbox" checked> ${tx('Eingeloggt bleiben','Rester connecté')}</label>
+ <button class="btn" type="submit" style="width:100%">${tx('Einloggen','Se connecter')}</button>
+ <div class="or">${tx('oder','ou')}</div>
+ <button class="btn y" type="button" data-act="reg" data-f="k" style="width:100%">${tx('Neues Konto erstellen','Créer un compte')}</button>
+ <button class="btn w" type="button" data-act="guest" data-f="k" style="width:100%;margin-top:8px">${tx('Erst mal als Gast umschauen','Visiter d’abord en invité')}</button></form></div></section>`},
+start(){const c=con('aare'),n=G.filter(g=>g.con==='aare').length,f=bld('b1');
+ return `<section class="hero-b"><div class="in hero"><div><span class="tag">${tx('Die Community für alle, die Figuren zum Leben erwecken','La communauté de ceux qui donnent vie aux personnages')}</span><h1>${tx('Zusammen cosplayen macht mehr Spass.','Le cosplay, c’est mieux à plusieurs.')}</h1><p>${tx('Finde Leute für dein nächstes Gruppenkostüm, geh nicht allein an deine erste Con und schau dir an, wie andere ihre Kostüme bauen.','Trouve du monde pour ton prochain costume de groupe, ne va pas seul à ta première convention et découvre comment les autres fabriquent leurs costumes.')}</p><div class="row"><a class="btn" href="#crews" data-f="k">${tx('Crew finden','Trouver une crew')}</a><a class="btn y" href="#cons" data-f="k">${tx('Nächste Cons','Prochaines conventions')}</a></div></div>${crowd()}</div></section>
+ <div class="in"><a class="next" href="#con-aare" data-f="k"><span class="slot"></span><div class="date" style="--c:${c.col}"><b>${dr(c)}</b><span>${tr(c.mo)} ${c.y}</span></div><div><small>${tx('Als Nächstes','Prochainement')}</small><h2>${c.n}</h2><span class="mu">${tr(c.c)} · ${n} ${tx('offene Gesuche','annonces ouvertes')}</span><div class="stack">${['mika','lea','jonas','aylin'].map(x=>av(x,28)).join('')}<span>${c.go+(S.going.aare?1:0)} ${tx('gehen hin','y vont')}</span></div></div><div class="cdn" data-cd="${c.at}" aria-label="Countdown">${cd(c.at)}</div><span class="btn">${tx('Zur Con','Voir la convention')} →</span></a>
+ <div class="sec"><h2><span>${tx('Was willst du machen?','Tu veux faire quoi ?')}</span></h2></div><div class="tiles">${[['cons','cal',tx('Cons finden','Trouver une convention'),C.length+' '+tx('Termine 2027','dates en 2027'),'#fff4c2'],['crews','crew',tx('Leute finden','Trouver du monde'),G.length+' '+tx('offene Gesuche','annonces ouvertes'),'#ffe0ef'],['showcase','spark',tx('Kostüme ansehen','Voir les costumes'),B.length+' Builds · '+T.length+' Tutorials','#dff7ff'],['forum','chat',tx('Fragen stellen','Poser une question'),TH.length+' '+tx('Themen im Forum','sujets au forum'),'#dcfce9']].map(t=>`<a class="tile" style="--t:${t[4]}" href="#${t[0]}" data-f="k"><span class="tic">${ico(t[1])}</span><b>${t[2]}</b><span>${t[3]}</span><span class="arr">→</span></a>`).join('')}</div>
+ <div class="two" style="margin-top:48px"><div><div class="sec" style="margin-top:0"><h2><span>${tx('Build der Woche','Build de la semaine')}</span></h2><a href="#showcase">${tx('Alle Builds','Tous les builds')}</a></div>
+ <div class="feat"><a class="art" href="#build-${f.id}" data-f="k">${pv(pic(f))}</a><div><span class="pill" style="width:max-content">${tr(CN[f.cat])}</span><h3>${tr(f.t)}</h3><div class="who" style="margin:0">${av(f.by,30)} ${M[f.by].n} · ${tr(f.time)}</div><p class="mu" style="margin:0;font-size:15px">${tr(f.desc)}</p><div class="row"><a class="btn" href="#build-${f.id}" data-f="k">${tx('Ansehen','Voir')}</a><button class="like${S.liked[f.id]?' on':''}" data-act="like" data-id="${f.id}" data-f="s">♥ ${f.l+(S.liked[f.id]?1:0)}</button></div></div></div></div>
+ <div><div class="sec" style="margin-top:0"><h2><span>${tx('Neu im Forum','Nouveau au forum')}</span></h2><a href="#forum">${tx('Zum Forum','Voir le forum')}</a></div><div class="list">${TH.slice(0,4).map(thRow).join('')}</div></div></div>
+ <div class="sec"><h2><span>${tx('Gerade gesucht','Annonces récentes')}</span></h2><a href="#crews">${tx('Alle Gesuche','Toutes les annonces')}</a></div><div class="cards">${[G[0],G[1],G[2]].map(gCard).join('')}</div>
+ <div class="sec"><h2><span>${tx('So funktioniert’s','Comment ça marche')}</span></h2></div><div class="how" data-f="v">
+ <div><b>${tx('Konto erstellen','Créer un compte')}</b><p>${tx('Alter angeben, Regeln lesen, Profilbild wählen. Dauert zwei Minuten.','Indique ton âge, lis les règles, choisis ton avatar. Ça prend deux minutes.')}</p></div>
+ <div><b>${tx('Con aussuchen','Choisir une convention')}</b><p>${tx('Im Kalender siehst du, wer hingeht und wer noch Leute sucht.','Dans l’agenda, tu vois qui y va et qui cherche encore du monde.')}</p></div>
+ <div><b>${tx('Mitmachen','Participer')}</b><p>${tx('Schreib Leuten über CosHub. Deine Nummer bleibt privat.','Écris aux gens via CosHub. Ton numéro reste privé.')}</p></div>
+ <div><b>${tx('Zusammen bauen','Créer ensemble')}</b><p>${tx('Kostüme zeigen, Tutorials ausprobieren, anderen helfen.','Montre tes costumes, essaie des tutos, aide les autres.')}</p></div></div></div>`},
+cons(){const L=C.filter(c=>S.reg==='alle'||c.reg===S.reg);
+ return `<div class="in"><div class="pt"><h1>${tx('Cons 2027','Conventions 2027')}</h1><p>${tx('Alle Cons und Treffen in der Schweiz. Klick auf eine Con, um zu sehen, wer hingeht und wer noch Leute sucht.','Toutes les conventions et rencontres en Suisse. Clique sur une convention pour voir qui y va et qui cherche encore du monde.')}</p></div><div class="chips">${[['alle',tx('Alle','Toutes')],['de',tx('Deutschschweiz','Suisse alémanique')],['fr','Romandie']].map(v=>chip('reg',v[0],S.reg===v[0],v[1])).join('')}</div>
+ <div class="crows">${L.map(c=>`<a class="crow" href="#con-${c.id}" data-f="k"><div class="cd" style="--c:${c.col}"><b>${dr(c)}</b><span>${tr(c.m)} ${c.y}</span></div><div><h3>${c.n}</h3><p>${tr(c.c)} · ${c.lang} · ${tr(c.size)}</p><p>${G.filter(g=>g.con===c.id).length} ${tx('Gesuche','annonces')} · ${c.go+(S.going[c.id]?1:0)} ${tx('gehen hin','y vont')}${S.going[c.id]?` · <span class="sent">${tx('Du auch','Toi aussi')}</span>`:''}</p></div></a>`).join('')}</div></div>`},
+con(id){const c=con(id);if(!c)return P.start();const L=G.filter(g=>g.con===id),gg=S.going[id];
+ const TB={info:`<div class="two"><div><p style="margin-top:0;font-size:17px">${tr(c.info)}</p><h3 class="h3">Programm</h3><div class="list" data-f="v">${[['Cosplay-Wettbewerb','Concours cosplay'],['Workshop: Rüstung aus Foam','Atelier : armure en mousse'],['Händlerhalle','Marché'],['Fotobereich','Espace photo']].map(x=>`<div class="li"><span>${tr(x)}</span><small>${tx('Infos folgen','Infos à venir')}</small></div>`).join('')}</div></div><div><h3 class="h3" style="margin-top:0">${tx('Treffpunkte der Community','Rendez-vous de la communauté')}</h3>${treff()}</div></div>`,
+  gesuche:L.length?`<div class="cards">${L.map(gCard).join('')}</div>`:`<p>${tx('Noch keine Gesuche.','Pas encore d’annonces.')}</p>`,treff:treff(),pack:pack()};
+ return `<section class="cband" style="--c:${c.col}"><div class="in cg"><div class="big">${dr(c)}<small>${tr(c.mo)} ${c.y}</small></div><div><h1>${c.n}</h1><p>${tr(c.c)} · ${tx('Sprache','Langue')} ${c.lang} · ${tr(c.size)}</p></div><div class="gb"><button class="btn ${gg?'on':'w'}" data-act="going" data-id="${id}" data-f="s" aria-pressed="${!!gg}">${gg?'✓ '+tx('Ich bin dabei','J’y serai'):tx('Ich gehe hin','J’y vais')}</button><div class="stack">${['mika','lea','jonas','aylin'].map(x=>av(x,28)).join('')}<span>${c.go+(gg?1:0)} ${tx('gehen hin','y vont')}</span></div><div class="cdn" data-cd="${c.at}">${cd(c.at)}</div></div></div></section>
+ <div class="in"><div class="tabs" role="tablist">${[['info','Infos'],['gesuche',tx('Gesuche','Annonces')+' ('+L.length+')'],['treff',tx('Treffpunkte','Rendez-vous')],['pack',tx('Packliste','Liste à emporter')]].map(t=>`<button role="tab" aria-selected="${S.tab===t[0]}" class="${S.tab===t[0]?'on':''}" data-act="tab" data-id="${t[0]}" data-f="k">${t[1]}</button>`).join('')}</div>${gg?waCard(c.n):''}${TB[S.tab]||TB.info}</div>`},
+gesuch(id){const g=ges(id);if(!g)return P.start();const m=M[g.by],c=con(g.con),s=S.sent[id];
+ return `<div class="in side"><div><div class="row" style="justify-content:space-between"><span class="pill${g.u?' u':''}">${tr(TY[g.ty])}${g.u?' · U18':''}</span><a class="back" href="#con-${c.id}" data-f="k">← ${c.n}</a></div>
+ <h1 style="font-size:clamp(30px,3.8vw,44px);margin-top:16px;font-weight:700">${tr(g.t)}</h1><div class="meta"><div><span>${tx('Wann','Quand')}</span>${tr(g.w)}</div><div><span>${tx('Wo','Où')}</span>${tr(g.o)}</div><div><span>${tx('Plätze','Places')}</span>${tr(g.p)}</div></div>
+ <p style="font-size:17px">${tr(g.x)}</p>${g.u?`<div class="warn">${tx('Das ist ein Jugendprofil. Du kannst nicht direkt schreiben, die Moderation schaut Anfragen zuerst an.','C’est un profil jeunesse. Tu ne peux pas écrire directement, la modération regarde d’abord les demandes.')}</div>`:''}${s?waCard(tr(g.t),g.u):''}</div>
+ <div class="stick"><a class="card" href="#profil-${g.by}" data-f="k"><div class="who" style="margin:0">${av(g.by,56)}<div><b style="font-size:16px">${m.n}</b> <span class="mu">${m.h}</span><p>${m.roles.map(tr).join(' · ')} · ${tr(m.r)}</p></div></div><p style="margin-top:10px;color:var(--blue);font-weight:800">${tx('Profil ansehen','Voir le profil')} →</p></a>
+ <div class="card"><p>${g.i} ${tx('Leute sind interessiert.','personnes intéressées.')}</p><div style="margin-top:12px">${s?`<span class="sent">${S.acc[id]?'✓ '+tx('Zusage erhalten','Confirmé'):'✓ '+tx('Anfrage gesendet','Demande envoyée')}</span><a class="btn g sm" style="margin-top:10px" href="#chat-${id}">${tx('Zum Chat','Voir le chat')}</a>`:`<button class="btn" style="width:100%" data-act="interest" data-id="${id}" data-f="s">${g.u?tx('Über Moderation anfragen','Demander via la modération'):tx('Ich will mitmachen','Je veux participer')}</button>`}</div></div></div></div>`},
+profil(id){const m=M[id];if(!m)return P.start();if(id==='kai')return P.ich();const L=G.filter(g=>g.by===id),bs=B.filter(b=>b.by===id),ts=T.filter(t=>t.by===id),u=m.age==='U18';
+ return `<div class="in side l"><div class="stick"><div class="card"><div class="ph">${av(id,84)}<div><h1>${m.n}</h1><p>${m.h} · ${tr(m.r)}</p><span class="ver${u?' u':''}">${u?tx('Jugendprofil · geschützt','Profil jeunesse · protégé'):'✓ '+tx('Alter bestätigt (18+)','Âge vérifié (18+)')}</span></div></div>
+ <div class="tags" style="margin-top:14px">${m.roles.map(r=>`<span class="pill">${tr(r)}</span>`).join('')}</div>
+ <div class="stats"><div><b>${m.st[0]}</b>Builds</div><div><b>${m.st[1]}</b>${tx('Antworten','Réponses')}</div><div><b>${m.st[2]}</b>Crews</div></div>
+ <p style="margin:0">${tr(m.bio)}</p>
+ ${m.wip?`<div class="wip" data-f="v"><span class="mu">${tx('Baut gerade','En cours')}</span><b>${tr(m.wip[0])}</b><div class="pbar"><i style="width:${m.wip[1]}%"></i></div><span class="mu">${m.wip[1]} % ${tx('fertig','fait')}</span></div>`:''}
+ <h3 class="h3">${tx('Abzeichen','Badges')}</h3><div class="bdg" data-f="v">${m.bd.map((b,i)=>hexB(b,i)).join('')}</div>
+ <h3 class="h3">${tx('Kann gut','Points forts')}</h3><div class="tags">${m.sk.map(s=>`<span class="pill">${tr(s)}</span>`).join('')}</div>
+ <h3 class="h3">${tx('Sprachen','Langues')}</h3><p style="margin:0">${tr(m.l)}</p>
+ ${m.crews.length?`<h3 class="h3">Crews</h3>${m.crews.map(c=>`<p style="margin:0 0 4px" data-f="v">${tr(c)}</p>`).join('')}`:''}</div></div>
+ <div>${mem()?graph(id):`<div class="info">${tx('Verbindungen siehst du nur, wenn du eingeloggt bist.','Tu vois les liens seulement si tu es connecté.')} <button class="lk" data-act="loginm">${tx('Einloggen','Se connecter')}</button></div>`}
+ ${L.length?`<div class="sec"><h2><span>${tx('Sucht gerade','Cherche en ce moment')}</span></h2></div><div class="cards">${L.map(g=>`<div>${gCard(g)}${S.sent[g.id]?'':`<button class="btn ${u?'g':''}" style="width:100%;margin-top:10px" data-act="interest" data-id="${g.id}" data-f="s">${u?tx('Über Moderation anfragen','Demander via la modération'):tx('Ich will mitmachen','Je veux participer')}</button>`}</div>`).join('')}</div>`:''}
+ ${bs.length?`<div class="sec"><h2><span>Builds</span></h2></div><div class="gal">${bs.map(bCard).join('')}</div>`:''}
+ ${ts.length?`<div class="sec"><h2><span>Tutorials</span></h2></div><div class="gal">${ts.map(tCard).join('')}</div>`:''}</div></div>`},
+crews(){const L=G.filter(g=>(S.ft==='Alle'||g.ty===S.ft)&&(S.cf==='alle'||g.con===S.cf));
+ return `<div class="in"><div class="pt"><h1>${tx('Leute finden','Trouver du monde')}</h1><p>${tx('Hier suchen Leute Mitstreiter für Gruppenkostüme, Begleitung an Cons oder Fotoshootings. Du schreibst über CosHub, deine Nummer bleibt privat.','Ici, on cherche des partenaires pour des costumes de groupe, de la compagnie en convention ou des shootings. Tu écris via CosHub, ton numéro reste privé.')}</p></div>
+ <div class="fl"><aside><span class="lbl">${tx('Was suchst du?','Tu cherches quoi ?')}</span><div class="chips">${['Alle','Gruppencosplay','Begleitung','Fotoshooting'].map(v=>chip('ft',v,S.ft===v,v==='Alle'?tx('Alles','Tout'):tr(TY[v]))).join('')}</div><label class="lbl" for="conSel">Con</label><select id="conSel" data-f="k"><option value="alle">${tx('Alle Cons','Toutes les conventions')}</option>${C.map(c=>`<option value="${c.id}"${S.cf===c.id?' selected':''}>${c.n}</option>`).join('')}</select><button class="btn y" style="width:100%;margin-top:14px" data-act="soon" data-f="v">+ ${tx('Selbst suchen','Publier une annonce')}</button></aside>
+ <div>${L.length?`<div class="cards">${L.map(gCard).join('')}</div>`:`<p>${tx('Hier ist gerade nichts. Probier einen anderen Filter.','Rien pour l’instant. Essaie un autre filtre.')}</p>`}</div></div></div>`},
+showcase(){const L=B.filter(b=>S.sc==='Alle'||b.cat===S.sc),tu=S.stab==='tuts';
+ return `<div class="in"><div class="pt ptr"><div><h1>${tx('Kostüme & Tutorials','Costumes & tutos')}</h1><p>${tx('Schau, was andere gebaut haben, und lern Schritt für Schritt, wie es geht.','Regarde ce que les autres ont fabriqué et apprends pas à pas comment faire.')}</p></div><button class="btn" data-act="modal" data-id="share" data-f="s">+ ${tx('Eigenes Kostüm zeigen','Montrer mon costume')}</button></div>
+ <div class="tabs" role="tablist">${[['builds','Builds ('+B.length+')'],['tuts','Tutorials ('+T.length+')']].map(t=>`<button role="tab" aria-selected="${S.stab===t[0]}" class="${S.stab===t[0]?'on':''}" data-act="stab" data-id="${t[0]}" data-f="k">${t[1]}</button>`).join('')}</div>
+ ${tu?`<p class="mu" style="margin:0 0 18px;font-size:15px">${tx('Von Mitgliedern geschrieben. Klick dich durch und hak die Schritte ab.','Écrits par des membres. Avance étape par étape et coche au fur et à mesure.')}</p><div class="gal">${T.map(tCard).join('')}</div>`:`<div class="chips" style="margin-top:0">${['Alle',...CATS].map(v=>chip('sc',v,S.sc===v,tr(CN[v]))).join('')}</div><div class="gal">${L.map(bCard).join('')||`<p>${tx('Noch nichts in dieser Kategorie.','Rien dans cette catégorie pour l’instant.')}</p>`}</div>`}
+ <p class="mu" style="margin-top:22px">${tx('Fotos von Personen gehen nur online, wenn alle darauf einverstanden sind.','Les photos de personnes ne sont publiées que si tout le monde est d’accord.')}</p></div>`},
+build(id){const b=bld(id);if(!b)return P.showcase();const m=M[b.by],cm=BC[id]||[],n=b.l+(S.liked[id]?1:0);
+ return `<div class="in side"><div><a class="back" href="#showcase">← ${tx('Alle Builds','Tous les builds')}</a><div class="art" style="margin-top:14px;aspect-ratio:16/11">${pic(b)}<span class="stk" style="--s:${b.c}">${tr(CN[b.cat])}</span></div>
+ <h3 class="h3">${tx('So ist es entstanden','Comment c’est fait')}</h3><div class="phs" data-f="v">${[[['Planen','Planifier'],['Vorlage, Muster','Modèle, patron']],[['Grundform','Base'],['Zuschnitt, Aufbau','Découpe, montage']],[['Finish','Finitions'],['Versiegeln, Farbe','Vernis, peinture']],[['Fertig','Terminé'],['Bereit für die Con','Prêt pour la convention']]].map(p=>`<div>${tr(p[0])}<span>${tr(p[1])}</span></div>`).join('')}</div>
+ <h3 class="h3">${tx('Kommentare','Commentaires')} (${cm.length})</h3><div class="list" style="padding:4px 16px">${cm.map(c=>`<div class="cm">${av(c.by,34)}<div><b>${M[c.by].n}</b><br>${esc(tr(c.x))}</div></div>`).join('')||`<p class="mu">${tx('Noch keine Kommentare. Schreib den ersten!','Pas encore de commentaires. Écris le premier !')}</p>`}</div>
+ <div class="row" style="margin-top:12px;flex-wrap:nowrap"><input class="inp" id="cmtIn" placeholder="${tx('Kommentar schreiben …','Écrire un commentaire…')}" aria-label="${tx('Kommentar','Commentaire')}"><button class="btn" data-act="cmt" data-id="${id}" data-f="s">${tx('Senden','Envoyer')}</button></div></div>
+ <div class="stick"><div class="card"><h1 style="font-size:30px;font-weight:700">${esc(tr(b.t))}</h1><a class="who" href="#profil-${b.by}" data-f="k">${av(b.by,36)}<span>${m.n}<br><span class="mu">${m.h}</span></span></a><p style="margin-top:14px;font-size:15px;color:var(--ink)">${esc(tr(b.desc))}</p>
+ ${b.mat.length?`<h3 class="h3">Material</h3><ul style="margin:0;padding-left:18px;font-size:14px">${b.mat.map(x=>`<li>${esc(tr(x))}</li>`).join('')}</ul>`:''}
+ <div class="meta" style="grid-template-columns:1fr 1fr"><div><span>${tx('Bauzeit','Temps')}</span>${esc(tr(b.time))}</div><div><span>${tx('Gefällt','J’aime')}</span>${n}</div></div>
+ <div class="row"><button class="like${S.liked[id]?' on':''}" data-act="like" data-id="${id}" data-f="s">♥ ${tx('Gefällt mir','J’aime')}</button><button class="btn g sm" data-act="report" data-f="s">${tx('Melden','Signaler')}</button></div></div>
+ ${T.filter(t=>t.cat===b.cat).slice(0,1).map(t=>`<div class="card"><span class="mu">${tx('Selbst bauen?','Envie d’essayer ?')}</span>${tCard(t)}</div>`).join('')}</div></div>`},
+tutorial(id){const t=tut(id);if(!t)return P.showcase();const i=S.tstep[id]||0,s=t.st[i],N=t.st.length,last=i===N-1,dn=S.tdone[id];
+ return `<div class="in side l"><div class="stick"><a class="back" href="#showcase">← ${tx('Alle Tutorials','Tous les tutos')}</a><span class="art">${art(t.k,t.c)}<span class="stk" style="--s:#2ad1ef;color:#0a0930">Tutorial</span></span>
+ <div class="card"><h1 style="font-size:27px;font-weight:700">${tr(t.t)}</h1><a class="who" href="#profil-${t.by}">${av(t.by,32)} ${tx('von','par')} ${M[t.by].n}</a><div class="meta" style="margin-bottom:0"><div><span>Level</span>${tr(t.lv)}</div><div><span>${tx('Dauer','Durée')}</span>${tr(t.dur)}</div><div><span>${tx('Schritte','Étapes')}</span>${N}</div></div></div>
+ <div class="card"><h3 style="font-size:19px;margin-bottom:6px">${tx('Das brauchst du','Il te faut')}</h3><ul style="margin:0;padding-left:18px;font-size:14px">${t.mat.map(x=>`<li>${tr(x)}</li>`).join('')}</ul></div></div>
+ <div><div class="tv" data-f="k"><div class="dots">${t.st.map((x,j)=>`<button class="${j===i?'on':j<i||dn?'ok':''}" data-act="tgo" data-id="${id}:${j}" aria-label="${tx('Schritt','Étape')} ${j+1}">${j<i||dn?'✓':j+1}</button>`).join('')}</div>
+ <div class="tvh"><span class="tvi">${ico(s[0])}</span><div><span class="mu">${tx('Schritt','Étape')} ${i+1} ${tx('von','sur')} ${N}</span><h2>${tr(s[1])}</h2></div></div><p>${tr(s[2])}</p>
+ <div class="pbar"><i style="width:${Math.round((dn?N:i)/N*100)}%"></i></div>
+ <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn w" data-act="tgo" data-id="${id}:${Math.max(0,i-1)}" ${i===0?'disabled':''}>← ${tx('Zurück','Retour')}</button>${last?`<button class="btn" data-act="tdone" data-id="${id}">${dn?'✓ '+tx('Geschafft!','Terminé !'):tx('Fertig!','Terminé !')}</button>`:`<button class="btn" data-act="tgo" data-id="${id}:${i+1}">${tx('Weiter','Suivant')} →</button>`}</div></div>
+ <div class="sec"><h2><span>${tx('Alle Schritte','Toutes les étapes')}</span></h2></div><ol class="sl list">${t.st.map((x,j)=>`<li class="${j<i||dn?'ok':''}"><i>${j<i||dn?'✓':j+1}</i><div><b>${tr(x[1])}</b><br><span class="mu">${tr(x[2])}</span></div></li>`).join('')}</ol>
+ <div class="info" style="margin-top:18px">${tx('Steckst du fest?','Tu bloques ?')} <button class="lk" data-act="ask" data-id="${t.cat}|${esc(tx('Frage zu: ','Question sur : ')+tr(t.t))}" data-f="k">${tx('Frag im Forum','Demande au forum')}</button></div></div></div>`},
+forum(){return `<div class="in"><div class="pt ptr"><div><h1>Forum</h1><p>${tx('Frag die Community. Die hilfreichste Antwort wird markiert.','Pose ta question à la communauté. La réponse la plus utile est mise en avant.')}</p></div><button class="btn" data-act="ask" data-id="" data-f="k">+ ${tx('Frage stellen','Poser une question')}</button></div>
+ <div class="srch"><input class="inp" id="fq" type="search" placeholder="${tx('Suchen, z. B. Kleber oder Perücke','Rechercher, p. ex. colle ou perruque')}" value="${esc(S.q)}" aria-label="${tx('Forum durchsuchen','Rechercher dans le forum')}"></div>
+ <div class="chips">${['Alle',...FC].map(v=>chip('fc',v,S.fc===v,tr(CN[v]))).join('')}</div>
+ <div class="list" id="flist">${flist()}</div></div>`},
+thema(id){const th=thr(id);if(!th)return P.forum();const a=th.ans.map((x,i)=>[x,i]).sort((p,q)=>(q[0].best||0)-(p[0].best||0));
+ return `<div class="in side"><div><a class="back" href="#forum">← Forum</a>
+ <div class="q"><div class="row"><span class="pill">${tr(CN[th.cat])}</span>${th.ans.some(x=>x.best)?`<span class="pill ok">${tx('gelöst','résolu')}</span>`:''}</div><h1 style="font-size:clamp(26px,3.2vw,36px);margin-top:12px;font-weight:700">${esc(tr(th.t))}</h1><div class="ah" style="margin-top:12px">${av(th.by,36)}<div><b>${M[th.by].n}</b><span class="mu">${tr(th.ago)}</span></div></div><p>${esc(tr(th.x))}</p></div>
+ <div class="sec"><h2><span>${th.ans.length} ${th.ans.length===1?tx('Antwort','réponse'):tx('Antworten','réponses')}</span></h2></div>
+ ${a.map(([x,i])=>{const k=id+':'+i,on=S.help[k];return `<div class="ans${x.best?' best':''}${x.by==='kai'?' mine':''}"><div class="ah">${av(x.by,38)}<div><b>${M[x.by].n}</b><span class="mu">${tr(M[x.by].roles[0])} · ${tr(x.ago)}</span></div><span class="r">${x.best?`<span class="pill ok">✓ ${tx('Hat geholfen','A aidé')}</span>`:''}</span></div><p>${esc(tr(x.x))}</p><button class="help${on?' on':''}" data-act="help" data-id="${k}" data-f="s" aria-pressed="${!!on}">👍 ${tx('Hilfreich','Utile')} · ${x.h+(on?1:0)}</button></div>`}).join('')||`<p class="mu">${tx('Noch keine Antworten. Vielleicht weisst du ja etwas?','Pas encore de réponse. Tu sais peut-être quelque chose ?')}</p>`}
+ ${S.typing[id]?`<p class="typ">Aylin ${tx('schreibt gerade …','écrit…')}</p>`:''}
+ ${!mem()?`<div class="info" style="margin-top:16px">${tx('Mitlesen kann jede Person. Antworten kannst du mit einem Konto.','Tout le monde peut lire. Pour répondre, il te faut un compte.')} <button class="lk" data-act="reg">${tx('Konto erstellen','Créer un compte')}</button></div>`:''}
+ <div class="card" style="margin-top:16px;${mem()?'':'display:none'}"><label class="lbl" for="ansIn">${tx('Deine Antwort','Ta réponse')}</label><textarea id="ansIn" placeholder="${tx('Was hat bei dir funktioniert?','Qu’est-ce qui a marché pour toi ?')}"></textarea><p class="err" id="aerr"></p><div class="row" style="justify-content:space-between;margin-top:10px"><span class="mu">${tx('Freundlich bleiben, keine Telefonnummern.','Reste sympa, pas de numéro de téléphone.')}</span><button class="btn" data-act="answer" data-id="${id}" data-f="k">${tx('Antworten','Répondre')}</button></div></div></div>
+ <div class="stick"><div class="card"><h3 style="font-size:20px">${tx('Unsere Regeln','Nos règles')}</h3><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">${RULES.map(r=>`<li>${tr(r[0])}</li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn w sm" data-act="netq">${tx('Alle Regeln','Toutes les règles')}</button><button class="btn g sm" data-act="report" data-f="s">${tx('Melden','Signaler')}</button></div></div>
+ ${T.filter(t=>t.cat===th.cat).slice(0,1).map(t=>`<div class="card"><span class="mu">${tx('Passendes Tutorial','Tuto sur le sujet')}</span>${tCard(t)}</div>`).join('')}
+ <div class="card"><span class="mu">${tx('Ähnliche Themen','Sujets similaires')}</span>${TH.filter(x=>x.id!==id).slice(0,3).map(x=>`<a href="#thema-${x.id}" style="display:block;margin-top:8px;font-weight:800">${esc(tr(x.t))}</a>`).join('')}</div></div></div>`},
+postfach(){const L=Object.entries(S.conv).reverse();
+ return `<div class="in" style="max-width:820px"><div class="pt"><h1>${tx('Nachrichten','Messages')}</h1><p>${tx('Alles läuft über CosHub. Deine Nummer und deine E-Mail sieht niemand.','Tout passe par CosHub. Personne ne voit ton numéro ni ton e-mail.')}</p></div><div class="list" style="margin-top:22px">${L.map(([id,c])=>{const l=c.msgs[c.msgs.length-1],lx=nm(tr(l.x));return `<a class="li" href="#chat-${id}" data-f="k"><span class="conv">${av(c.with,46)}<span><b>${M[c.with].n}</b> <span class="mu">· ${esc(tr(c.title))}</span><br><span class="mu">${l.me?tx('Du: ','Toi : '):''}${esc(lx.slice(0,70))}${lx.length>70?'…':''}</span></span></span>${c.unread?'<span class="conv"><span class="ud"></span></span>':`<small>${tr(l.t)}</small>`}</a>`}).join('')}</div></div>`},
+chat(id){const c=S.conv[id];if(!c)return P.postfach();const m=M[c.with];
+ return `<div class="in" style="max-width:820px;padding-top:24px"><a class="back" href="#postfach">← ${tx('Nachrichten','Messages')}</a><div class="chat" style="margin-top:12px"><div class="chh">${av(c.with,42)}<div><b>${m.n}</b><br><span class="mu">${esc(tr(c.title))}</span></div><a class="btn w sm" style="margin-left:auto" href="#profil-${c.with}">${tx('Profil','Profil')}</a></div>
+ <div class="msgs" id="msgs">${c.msgs.map(x=>`<div class="bub2${x.me?' mine':''}">${esc(nm(tr(x.x)))}<small>${tr(x.t)}</small></div>`).join('')}${S.typing[id]?`<p class="typ">${m.n} ${tx('schreibt …','écrit…')}</p>`:''}</div>
+ <div class="chi"><input class="inp" id="chatIn" placeholder="${tx('Nachricht schreiben …','Écrire un message…')}" aria-label="${tx('Nachricht','Message')}" autocomplete="off"><button class="btn" data-act="chat" data-id="${id}" data-f="s">${tx('Senden','Envoyer')}</button></div></div></div>`},
+ich(){const k=Object.keys(S.sent),mine=B.filter(b=>b.by==='kai'),myq=TH.filter(t=>t.by==='kai'),y=youth(),
+ ob=[[tx('Alter bestätigt','Âge vérifié'),1],[tx('Regeln akzeptiert','Règles acceptées'),1],[tx('Erste Anfrage gesendet','Première demande envoyée'),k.length],[tx('Erste Antwort im Forum','Première réponse au forum'),S.badges.includes('Hilfsbereit')],[tx('Erstes Tutorial geschafft','Premier tuto terminé'),Object.keys(S.tdone).length],[tx('Erstes Kostüm gezeigt','Premier costume partagé'),mine.length]];
+ const gs=k.map(ges).filter(g=>!g.u).map(g=>waCard(tr(g.t))),cs=C.filter(c=>S.going[c.id]).map(c=>waCard(c.n)),hasG=gs.length+cs.length;
+ return `<div class="in side l"><div class="stick"><div class="card"><div class="ph">${av('kai',84)}<div><h1>${esc(M.kai.n)}</h1><p>${esc(M.kai.h)} · ${tr(M.kai.r)}</p><span class="ver${y?' u':''}">${y?tx('Jugendprofil · Eltern informiert','Profil jeunesse · parents informés'):'✓ '+tx('Alter bestätigt (18+)','Âge vérifié (18+)')}</span></div></div>
+ <div class="tags" style="margin-top:12px">${M.kai.roles.map(r=>`<span class="pill">${tr(r)}</span>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn g sm" data-act="logout">${tx('Abmelden','Se déconnecter')}</button><button class="btn w sm" data-act="netq">${tx('Regeln','Règles')}</button></div>
+ <h3 class="h3">${tx('Deine Abzeichen','Tes badges')} (${S.badges.length}/${BADGES.length})</h3><div class="bdg">${BADGES.map((b,i)=>hexB(b,i,!S.badges.includes(b))).join('')}</div>
+ <h3 class="h3">${tx('Dein Start','Tes débuts')}</h3><div class="pbar"><i style="width:${Math.round(ob.filter(x=>x[1]).length/ob.length*100)}%"></i></div><ul class="chk">${ob.map(t=>`<li class="${t[1]?'ok':''}"><i>${t[1]?'✓':''}</i>${t[0]}</li>`).join('')}</ul></div></div>
+ <div>${graph('kai')}${hasG?`<div class="sec" style="${Object.keys(S.acc).length?'':'margin-top:0'}"><h2><span>${tx('Deine Gruppen','Tes groupes')}</span></h2></div>${cs.join('')}${gs.join('')}`:''}
+ <div class="sec" style="${hasG||Object.keys(S.acc).length?'':'margin-top:0'}"><h2><span>${tx('Deine Anfragen','Tes demandes')}</span></h2></div>${k.length?`<div class="cards">${k.map(id=>gCard(ges(id))).join('')}</div>`:`<div class="card"><p>${tx('Noch keine Anfragen. Schau bei einer Con vorbei, wer noch Leute sucht.','Pas encore de demandes. Va voir sur une convention qui cherche encore du monde.')}</p><a class="btn" href="#con-aare" style="margin-top:12px">${tx('Zur Aare Anime Con','Voir l’Aare Anime Con')}</a></div>`}
+ ${mine.length?`<div class="sec"><h2><span>${tx('Deine Builds','Tes builds')}</span></h2></div><div class="gal">${mine.map(bCard).join('')}</div>`:''}
+ ${myq.length?`<div class="sec"><h2><span>${tx('Deine Fragen','Tes questions')}</span></h2></div><div class="list">${myq.map(thRow).join('')}</div>`:''}</div></div>`}
+};
+function flist(){const q=S.q.trim().toLowerCase(),L=TH.filter(t=>(S.fc==='Alle'||t.cat===S.fc)&&(!q||(tr(t.t)+' '+tr(t.x)).toLowerCase().includes(q)));
+ return L.map(thRow).join('')||`<div class="li"><span>${tx('Nichts gefunden. Frag doch einfach!','Rien trouvé. Pose ta question !')}</span><button class="btn sm" data-act="ask" data-id="">${tx('Frage stellen','Poser une question')}</button></div>`}
+
+/* ================= Render ================= */
+const NAV=()=>[['start',tx('Start','Accueil')],['cons','Cons'],['crews',tx('Leute finden','Trouver du monde')],['showcase',tx('Kostüme','Costumes')],['forum','Forum']];
+const STEPS=()=>[tx('Registrieren oder einloggen','S’inscrire ou se connecter'),tx('Con öffnen','Ouvrir la convention'),tx('Gesuch finden','Trouver une annonce'),tx('Profil ansehen','Voir le profil'),tx('Mitmachen','Participer')];
+function step(){if(!mem())return 0;if(S.sheet||S.sent.g1)return 4;if(cur.startsWith('profil-'))return 3;if(cur.startsWith('gesuch-')||(cur==='con-aare'&&S.tab==='gesuche'))return 2;return 1}
+let last='';
+function render(top){
+ const i=cur.indexOf('-'),p=i<0?cur:cur.slice(0,i),id=i<0?'':cur.slice(i+1);
+ if(p==='chat'&&S.conv[id])S.conv[id].unread=0;
+ const kv={};if(last===cur)document.querySelectorAll('#view input[id],#view textarea[id]').forEach(e=>{if(e.type!=='checkbox')kv[e.id]=e.value});
+ const fo=document.activeElement&&document.activeElement.id;
+ document.body.classList.toggle('out',!S.auth);document.body.classList.toggle('guest',S.auth==='guest');
+ document.documentElement.lang=LANG;
+ $('#view').innerHTML=!S.auth?P.login():gbar()+(S.auth==='guest'&&LOCK[p]?P.locked(p):(P[p]||P.start)(id));
+ for(const k in kv){const e=document.getElementById(k);if(e)e.value=kv[k]}
+ if(last===cur&&fo){const e=document.getElementById(fo);if(e&&(e.tagName==='INPUT'||e.tagName==='TEXTAREA'))e.focus()}
+ if(top)window.scrollTo(0,0);
+ const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;
+ last=cur;hdr();chrome();
+ const s=step();$('#steps').innerHTML=STEPS().map((t,j)=>`<li><button data-act="step" data-id="${j}" class="${j===s?'now':j<s?'done':''}"><b>${j<s?'✓':j+1}</b>${t}</button></li>`).join('');
+ sheet();
+}
+function hdr(){const i=cur.indexOf('-'),p=i<0?cur:cur.slice(0,i);
+ const sec={con:'cons',gesuch:'crews',build:'showcase',tutorial:'showcase',thema:'forum'}[p]||p;
+ const nv=NAV().map(n=>`<a href="#${n[0]}" class="${sec===n[0]?'on':''}" data-f="k"${sec===n[0]?' aria-current="page"':''}>${n[1]}</a>`).join('');
+ $('#nav').innerHTML=nv;$('#nav2').innerHTML=nv;const u=unread();
+ $('#lang').innerHTML=`<button class="${LANG==='de'?'on':''}" data-act="lang" data-id="de" aria-pressed="${LANG==='de'}">DE</button><button class="${LANG==='fr'?'on':''}" data-act="lang" data-id="fr" aria-pressed="${LANG==='fr'}">FR</button>`;
+ $('#mail').innerHTML=ico('mail',20)+(u?`<i>${u}</i>`:'');$('#mail').setAttribute('aria-label',tx('Nachrichten','Messages'));
+ const me=$('#me');if(S.auth==='guest'){me.setAttribute('href','#');me.dataset.act='reg';me.innerHTML=`<span class="btn sm">${tx('Mitmachen','S’inscrire')}</span>`}else{me.setAttribute('href','#ich');delete me.dataset.act;me.innerHTML=`${av('kai',36)}<span>${esc(M.kai.n)}</span>`}}
+let chromeLang='';
+function chrome(){if(chromeLang===LANG)return;chromeLang=LANG;
+ $('#foot').innerHTML=`<div class="in"><div class="fg"><div><div class="logo"><i>✦</i><span>Cos<b style="color:var(--yel)">Hub</b></span></div><p>${tx('Die Cosplay-Community der Schweiz. Von Fans für Fans.','La communauté cosplay de Suisse. Par des fans, pour des fans.')}</p></div>
+ <div><h3>${tx('Entdecken','Découvrir')}</h3><a href="#cons">Cons</a><a href="#crews">${tx('Leute finden','Trouver du monde')}</a><a href="#showcase">${tx('Kostüme & Tutorials','Costumes & tutos')}</a><a href="#forum">Forum</a></div>
+ <div><h3>Community</h3><button class="fl2" data-act="netq" data-f="k">${tx('Unsere Regeln','Nos règles')}</button><button class="fl2" data-act="youth" data-f="v">${tx('Schutz für unter 18','Protection des moins de 18 ans')}</button><button class="fl2" data-act="report" data-f="s">${tx('Etwas melden','Signaler un problème')}</button></div>
+ <div><h3>${tx('Kontakt','Contact')}</h3><p>hallo@coshub.example</p><p>Instagram &amp; TikTok: @coshub.ch</p></div></div>
+ <p class="sm">${tx('Studentisches Projekt, HSG Community Management HS26. Klickbarer Prototyp: Alle Personen, Cons, Beiträge und Bilder sind erfunden.','Projet étudiant, HSG Community Management HS26. Prototype cliquable : toutes les personnes, conventions, contributions et images sont fictives.')}</p></div>`;
+ $('#demo').innerHTML=`<h2>${tx('Demo-Ablauf','Parcours démo')}</h2><p>${tx('Schritt anklicken, die Seite springt hin.','Clique sur une étape pour y aller.')}</p><ol class="steps" id="steps"></ol>
+ <h3>${tx('Weitere Funktionen','Autres fonctions')}</h3><div class="qk"><button data-act="reg">${tx('Registrierung','Inscription')}</button><button data-act="guest">${tx('Gastansicht','Vue invité')}</button><button data-act="jump" data-id="thema-f1">Forum</button><button data-act="jump" data-id="tutorial-t1">Tutorial</button><button data-act="jump" data-id="build-b1">Build</button><button data-act="jump" data-id="postfach">${tx('Nachrichten','Messages')}</button></div>
+ <h3>${tx('Funktionsumfang','Fonctionnalités')}</h3><label class="tog"><input type="checkbox" id="labT"${document.body.classList.contains('lab')?' checked':''}> ${tx('Kennzeichnung einblenden','Afficher les étiquettes')}</label>
+ <div class="leg"><span data-k>klickbar</span><span data-s>simuliert</span><span data-v>nur visuell</span></div>
+ <button class="reset" data-act="reset">${tx('Demo zurücksetzen','Réinitialiser la démo')}</button>`;
+ $('#dbtn').textContent=$('#demo').hidden?'▶ Demo':'✕ Demo'}
+
+/* ---------- Dialoge ---------- */
+let sk=null;
+function regBody(){const r=S.rg,st=r.step;
+ const bar=`<div class="rsteps">${[1,2,3,4].map(i=>`<span class="${i<=st?'on':''}"></span>`).join('')}</div>`;
+ if(st===1)return `${bar}<h2>${tx('Konto erstellen','Créer un compte')}</h2><p class="ctx">${tx('Schritt 1 von 4 · Wer bist du?','Étape 1 sur 4 · Qui es-tu ?')}</p>
+  <div class="fld"><label class="lbl" for="rN">${tx('Anzeigename','Pseudo')}</label><input class="inp" id="rN" value="${esc(r.name)}" placeholder="${tx('z. B. Kai','p. ex. Kai')}"></div>
+  <div class="fld"><label class="lbl" for="rE">${tx('E-Mail','E-mail')}</label><input class="inp" id="rE" type="email" value="${esc(r.mail)}"></div>
+  <div class="fld"><label class="lbl" for="rP">${tx('Passwort (mind. 8 Zeichen)','Mot de passe (8 caractères min.)')}</label><input class="inp" id="rP" type="password" value="${esc(r.pw)}"></div>
+  <p class="err" id="rerr"></p><div class="row" style="justify-content:space-between"><button class="btn g" data-act="close">${tx('Abbrechen','Annuler')}</button><button class="btn" data-act="rnext">${tx('Weiter','Suivant')} →</button></div>`;
+ if(st===2){const a=age(r.dob),y=a!=null&&a>=13&&a<18;
+  return `${bar}<h2>${tx('Wie alt bist du?','Quel âge as-tu ?')}</h2><p class="ctx">${tx('Schritt 2 von 4 · Wir fragen, damit Jüngere geschützt sind.','Étape 2 sur 4 · On demande pour protéger les plus jeunes.')}</p>
+  <div class="fld"><label class="lbl" for="rD">${tx('Geburtsdatum','Date de naissance')}</label><input class="inp" id="rD" type="date" value="${esc(r.dob)}" max="2026-12-02"></div>
+  ${a==null?'':a<13?`<div class="warn">${tx('CosHub ist ab 13 Jahren. Komm gern wieder, wenn du alt genug bist!','CosHub est accessible dès 13 ans. Reviens quand tu seras assez grand !')}</div>`:y?`<div class="warn"><b>${tx('Du bekommst ein Jugendprofil.','Tu auras un profil jeunesse.')}</b><br>${tx('Andere können dir nicht direkt schreiben, du bist in moderierten Gruppen und es gibt keine WhatsApp-Gruppen. Deine Eltern bekommen eine Info-Mail.','Personne ne peut t’écrire directement, tu es dans des groupes modérés et il n’y a pas de groupes WhatsApp. Tes parents reçoivent un e-mail d’information.')}</div><div class="fld"><label class="lbl" for="rPm">${tx('E-Mail von Mutter oder Vater','E-mail d’un parent')}</label><input class="inp" id="rPm" type="email" value="${esc(r.par)}"></div><label class="agree"><input type="checkbox" id="rPok"${r.parOk?' checked':''}> ${tx('Meine Eltern wissen Bescheid und sind einverstanden.','Mes parents sont au courant et d’accord.')}</label>`:`<div class="info">✓ ${tx('Du bekommst ein normales Profil.','Tu auras un profil normal.')}</div>`}
+  ${a!=null&&a>=13?`<label class="agree"><input type="checkbox" id="rOk"${r.ok?' checked':''}> ${tx('Meine Angaben stimmen. An Events kann das Orga-Team einen Ausweis verlangen.','Mes informations sont exactes. Aux événements, l’équipe peut demander une pièce d’identité.')}</label>`:''}
+  <p class="err" id="rerr"></p><div class="row" style="justify-content:space-between"><button class="btn g" data-act="rback">← ${tx('Zurück','Retour')}</button><button class="btn" data-act="rnext"${a!=null&&a<13?' disabled':''}>${tx('Weiter','Suivant')} →</button></div>`}
+ if(st===3)return `${bar}<h2>${tx('Unsere Regeln','Nos règles')}</h2><p class="ctx">${tx('Schritt 3 von 4 · Kurz und wichtig.','Étape 3 sur 4 · Court et important.')}</p><ul class="rules">${RULES.map((x,i)=>`<li><i>${i+1}</i><div><b>${tr(x[0])}</b>${tr(x[1])}</div></li>`).join('')}</ul>
+  <p class="mu" style="margin:0 0 6px">${tx('Wenn etwas nicht passt: melden. Die Moderation schaut es an und entscheidet. Du kannst Einspruch erheben.','En cas de problème : signale-le. La modération examine et décide. Tu peux faire recours.')}</p>
+  <label class="agree"><input type="checkbox" id="rN2"${r.net?' checked':''}> <b>${tx('Ich halte mich an diese Regeln.','Je respecte ces règles.')}</b></label>
+  <p class="err" id="rerr"></p><div class="row" style="justify-content:space-between"><button class="btn g" data-act="rback">← ${tx('Zurück','Retour')}</button><button class="btn" data-act="rnext">${tx('Weiter','Suivant')} →</button></div>`;
+ const RO=[['Cosplayer','Cosplayeur'],['Crafter','Crafteur'],['Fotograf','Photographe'],['Neu dabei','Nouveau']];
+ return `${bar}<h2>${tx('Dein Profil','Ton profil')}</h2><p class="ctx">${tx('Schritt 4 von 4 · Such dir ein Profilbild aus.','Étape 4 sur 4 · Choisis ton avatar.')}</p>
+  <div class="avp">${AVP.map((f,i)=>`<button class="${r.av===i?'on':''}" data-act="rav" data-id="${i}" aria-label="Avatar ${i+1}" aria-pressed="${r.av===i}">${face(f,80)}</button>`).join('')}</div>
+  <span class="lbl">${tx('Was machst du gern? (mehrere möglich)','Tu aimes faire quoi ? (plusieurs choix)')}</span><div class="chips" style="margin-top:0">${RO.map((x,i)=>`<button class="chip${r.roles.includes(i)?' on':''}" data-act="rrole" data-id="${i}">${tr(x)}</button>`).join('')}</div>
+  <p class="err" id="rerr"></p><div class="row" style="justify-content:space-between"><button class="btn g" data-act="rback">← ${tx('Zurück','Retour')}</button><button class="btn" data-act="rdone">${tx('Konto erstellen','Créer le compte')} ✦</button></div>`}
+function age(d){if(!d)return null;const b=new Date(d+'T00:00:00'),n=new Date();if(isNaN(b))return null;let a=n.getFullYear()-b.getFullYear();const m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a}
+function sheet(force){const o=$('#ov'),key=LANG+(S.wa?'wa'+S.wa:S.modal?'m'+S.modal+(S.modal==='reg'?S.rg.step:''):S.sheet?S.sheet+(S.done?'d':''):'');
+ if(!force&&key===sk&&!o.hidden)return;sk=key;const sh=$('#sheet');
+ if(S.wa){o.hidden=false;sh.innerHTML=`<div class="done"><div class="ok" style="background:#25d366">${waI}</div><h2>${tx('WhatsApp-Gruppe','Groupe WhatsApp')}</h2><p>${esc(S.wa)}</p>${qr(S.wa)}<div class="wl">chat.whatsapp.com/DEMO-COSHUB</div><p style="font-size:13px">${tx('Beispiel-Link, in der Demo nicht aktiv. Später gibt die Gruppenleitung den Link frei, sobald du zugesagt hast.','Lien d’exemple, inactif dans la démo. Plus tard, la personne qui gère le groupe partage le lien dès que tu es confirmé.')}</p><button class="btn" data-act="close">${tx('Schliessen','Fermer')}</button></div>`;return}
+ if(S.modal==='login'){o.hidden=false;sh.innerHTML=`<div class="done"><div class="ok" style="background:var(--yel)">${ico('lock',30)}</div><h2>${tx('Dafür brauchst du ein Konto','Il te faut un compte')}</h2><p>${tx('Mit einem Konto kannst du:','Avec un compte, tu peux :')}</p></div><ul class="perks" style="margin-top:0">${PERKS().map(x=>`<li>${x}</li>`).join('')}</ul><div class="row" style="justify-content:center"><button class="btn" data-act="reg">${tx('Konto erstellen','Créer un compte')}</button><button class="btn w" data-act="dologin">${tx('Als Kai einloggen (Demo)','Se connecter comme Kai (démo)')}</button><button class="btn g" data-act="close">${tx('Weiter als Gast','Continuer en invité')}</button></div>`;return}
+ if(S.modal==='reg'){o.hidden=false;sh.innerHTML=regBody();return}
+ if(S.modal==='ask'){o.hidden=false;const pre=S.mpre||['',''];sh.innerHTML=`<h2>${tx('Frage stellen','Poser une question')}</h2><p class="ctx">${tx('Meist antwortet jemand innert eines Tages.','En général, quelqu’un répond dans la journée.')}</p>
+  <div class="fld"><label class="lbl" for="aT">${tx('Deine Frage in einem Satz','Ta question en une phrase')}</label><input class="inp" id="aT" value="${esc(pre[1])}" placeholder="${tx('z. B. Wie befestige ich Flügel am Rücken?','p. ex. Comment fixer des ailes dans le dos ?')}"></div>
+  <div class="fld"><label class="lbl" for="aC">${tx('Thema','Thème')}</label><select id="aC">${FC.map(c=>`<option value="${c}"${c===pre[0]?' selected':''}>${tr(CN[c])}</option>`).join('')}</select></div>
+  <div class="fld"><label class="lbl" for="aX">${tx('Mehr Details (optional)','Plus de détails (facultatif)')}</label><textarea id="aX" placeholder="${tx('Was hast du schon ausprobiert?','Qu’as-tu déjà essayé ?')}"></textarea></div><p class="err" id="qerr"></p>
+  <div class="row"><button class="btn g" data-act="close">${tx('Abbrechen','Annuler')}</button><button class="btn" data-act="postq">${tx('Frage posten','Publier')}</button></div>`;return}
+ if(S.modal==='share'){o.hidden=false;sh.innerHTML=`<h2>${tx('Kostüm zeigen','Montrer un costume')}</h2><p class="ctx">${tx('Zeig, woran du arbeitest. Fertig oder nicht.','Montre ce que tu fais, terminé ou pas.')}</p>
+  <div class="fld"><label class="lbl" for="sT">${tx('Titel','Titre')}</label><input class="inp" id="sT" placeholder="${tx('z. B. Rüstungsarm aus Foam','p. ex. Bras d’armure en mousse')}"></div>
+  <div class="fld"><label class="lbl" for="sC">${tx('Kategorie','Catégorie')}</label><select id="sC">${CATS.map(c=>`<option value="${c}">${tr(CN[c])}</option>`).join('')}</select></div>
+  <div class="fld"><label class="lbl" for="sF">${tx('Foto (optional)','Photo (facultatif)')}</label><input class="inp" id="sF" type="file" accept="image/*"><span class="mu">${tx('Ohne Foto zeichnen wir dir ein Bild. Dein Foto bleibt nur in deinem Browser.','Sans photo, on te dessine une image. Ta photo reste dans ton navigateur.')}</span></div>
+  <div class="fld"><label class="lbl" for="sX">${tx('Beschreibung','Description')}</label><textarea id="sX" placeholder="${tx('Material, Technik, wie lange hat es gedauert?','Matériel, technique, combien de temps ?')}"></textarea></div>
+  <label class="agree"><input type="checkbox" id="sOk"> ${tx('Alle auf dem Foto sind einverstanden.','Toutes les personnes sur la photo sont d’accord.')}</label><p class="err" id="serr"></p>
+  <div class="row"><button class="btn g" data-act="close">${tx('Abbrechen','Annuler')}</button><button class="btn" data-act="share">${tx('Posten','Publier')}</button></div>`;return}
+ if(S.modal==='netq'){o.hidden=false;sh.innerHTML=`<h2>${tx('Unsere Regeln','Nos règles')}</h2><p class="ctx">${tx('Damit sich alle wohlfühlen.','Pour que tout le monde se sente bien.')}</p><ul class="rules">${RULES.map((x,i)=>`<li><i>${i+1}</i><div><b>${tr(x[0])}</b>${tr(x[1])}</div></li>`).join('')}</ul><p class="mu">${tx('Etwas passt nicht? Melde es. Die Moderation schaut es an, entscheidet und du kannst Einspruch erheben.','Un souci ? Signale-le. La modération examine, décide, et tu peux faire recours.')}</p><button class="btn" data-act="close">${tx('Alles klar','Compris')}</button>`;return}
+ if(S.modal==='youth'){o.hidden=false;sh.innerHTML=`<div class="done"><div class="ok" style="background:var(--sky)">${ico('shield',30)}</div><h2>${tx('Schutz für unter 18','Protection des moins de 18 ans')}</h2></div><ul class="rules">${[[['Kein Direktkontakt','Pas de contact direct'],['Erwachsene können Jugendlichen nicht privat schreiben.','Les adultes ne peuvent pas écrire en privé aux jeunes.']],[['Moderierte Gruppen','Groupes modérés'],['Anfragen schaut zuerst die Moderation an.','La modération regarde d’abord les demandes.']],[['Keine WhatsApp-Gruppen','Pas de groupes WhatsApp'],['Alles bleibt im moderierten CosHub-Chat.','Tout reste dans le chat CosHub modéré.']],[['Eltern informiert','Parents informés'],['Bei der Anmeldung bekommen die Eltern eine Info-Mail.','À l’inscription, les parents reçoivent un e-mail d’information.']]].map((x,i)=>`<li><i>${i+1}</i><div><b>${tr(x[0])}</b>${tr(x[1])}</div></li>`).join('')}</ul><button class="btn" data-act="close">${tx('Schliessen','Fermer')}</button>`;return}
+ if(!S.sheet){o.hidden=true;return}
+ o.hidden=false;const g=ges(S.sheet),u=g.u||youth(),w=u?'aylin':g.by,m=M[g.by];
+ sh.innerHTML=S.done?`<div class="done"><div class="ok">✓</div><h2>${u?tx('Anfrage an die Moderation geschickt','Demande envoyée à la modération'):tx('Anfrage an ','Demande envoyée à ')+m.n+tx(' geschickt','')}</h2><p>${u?tx('Aylin schaut sie an und meldet sich in deinen Nachrichten.','Aylin la regarde et te répond dans tes messages.'):m.n+tx(' antwortet dir in deinen Nachrichten. In der Demo dauert das ein paar Sekunden.',' te répond dans tes messages. Dans la démo, ça prend quelques secondes.')}</p><div class="row" style="justify-content:center">${u?'':`<button class="btn wab" data-act="wa" data-id="${esc(tr(g.t))}">WhatsApp</button>`}<a class="btn w" href="#chat-${g.id}" data-act="close">${tx('Zum Chat','Voir le chat')}</a><button class="btn" data-act="close">${tx('Fertig','OK')}</button></div></div>`
+ :`<h2>${u?tx('Über Moderation anfragen','Demander via la modération'):tx('Anfrage an ','Demande à ')+m.n}</h2><p class="ctx">${tr(g.t)} · ${con(g.con).n}</p>
+ ${u?`<div class="warn">${tx('Deine Anfrage geht zuerst an die Moderation.','Ta demande passe d’abord par la modération.')}</div>`:''}
+ <label class="opt"><input type="radio" name="how" checked> ${tx('Ich will mitmachen','Je veux participer')}</label><label class="opt"><input type="radio" name="how"> ${tx('Ich komme als Begleitung','Je viens pour accompagner')}</label><label class="opt"><input type="radio" name="how"> ${tx('Ich hätte zuerst gern mehr Infos','J’aimerais d’abord plus d’infos')}</label>
+ <label class="lbl" for="msg" style="margin-top:12px">${tx('Kurze Nachricht','Petit message')}</label><textarea id="msg">${esc(u?tx('Hallo! Ich würde gern bei der Gruppe mitmachen. Liebe Grüsse, ','Salut ! J’aimerais rejoindre le groupe. À bientôt, ')+M.kai.n:tx(`Hallo ${m.n}, ich hätte Lust mitzumachen! Ich bin neu, kann aber nähen und helfe gern an der Build Night. Liebe Grüsse, `,`Salut ${m.n}, j’ai envie de participer ! Je débute, mais je sais coudre et j’aide volontiers à la Build Night. À bientôt, `)+M.kai.n)}</textarea>
+ <label class="agree"><input type="checkbox" id="agree"> ${tx('Ich halte mich an die Regeln und gebe am Anfang keine privaten Kontaktdaten weiter.','Je respecte les règles et je ne partage pas mes coordonnées privées au début.')}</label>
+ <p class="priv">${tx('Deine Nummer und E-Mail bleiben privat. Die Antwort kommt in deine Nachrichten.','Ton numéro et ton e-mail restent privés. La réponse arrive dans tes messages.')}</p>
+ <div class="row"><button class="btn g" data-act="close">${tx('Abbrechen','Annuler')}</button><button class="btn" id="send" data-act="send" disabled>${tx('Senden','Envoyer')}</button></div>`;
+}
+const tq=[];let tbusy=false;
+function toast(t){tq.push(t);if(!tbusy)nextT()}
+function nextT(){const t=tq.shift();if(!t){tbusy=false;return}tbusy=true;const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>{e.classList.remove('show');setTimeout(nextT,280)},2600)}
+function earn(b){if(!S.badges.includes(b)){S.badges.push(b);toast(tx('Neues Abzeichen: ','Nouveau badge : ')+bn(b))}}
+function later(ms,fn){setTimeout(()=>{fn();render()},ms)}
+function go(r){if(cur===r){render(true)}else location.hash=r}
+function onHash(){const r=location.hash.slice(1)||'start';if(r===cur)return;
+ if(r.startsWith('con-'))S.tab=S.pend||(cur.startsWith('gesuch-')?S.tab:'info');
+ S.pend=null;if(r!=='con-aare')S.hint=false;
+ if(r==='showcase'&&cur.startsWith('tutorial-'))S.stab='tuts';if(r==='showcase'&&cur.startsWith('build-'))S.stab='builds';
+ if(!keep){S.sheet=null;S.done=false;S.modal=null;S.wa=null}keep=false;cur=r;render(true)}
+window.addEventListener('hashchange',onHash);
+function closeAll(){S.wa=null;S.sheet=null;S.done=false;S.modal=null;render()}
+function openReg(){S.rg={step:1,name:'',mail:'',pw:'',dob:'',par:'',parOk:false,ok:false,net:false,av:0,roles:[]};S.modal='reg';S.sheet=null;S.wa=null;sheet(true)}
+function readReg(){const r=S.rg,v=id=>{const e=document.getElementById(id);return e?(e.type==='checkbox'?e.checked:e.value):undefined};
+ if(r.step===1){r.name=v('rN').trim();r.mail=v('rE').trim();r.pw=v('rP')}
+ if(r.step===2){r.dob=v('rD')||'';if(v('rPm')!==undefined)r.par=v('rPm').trim();if(v('rPok')!==undefined)r.parOk=v('rPok');if(v('rOk')!==undefined)r.ok=v('rOk')}
+ if(r.step===3)r.net=v('rN2')}
+
+/* ================= Aktionen ================= */
+const GATED=['going','like','interest','send','wa','ask','postq','answer','help','cmt','share','modal','chat','tgo','tdone'];
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id,act=a.dataset.act;
+ if(a.tagName==='A'&&a.getAttribute('href')==='#')e.preventDefault();
+ if(S.auth==='guest'&&GATED.includes(act)){S.modal='login';S.sheet=null;S.wa=null;sheet();return}
+ if(act==='lang'){LANG=id;try{localStorage.setItem('coshub-lang',id)}catch(_){}sk=null;render();return}
+ if(act==='loginm'){e.preventDefault();S.modal='login';S.sheet=null;S.wa=null;sheet();return}
+ if(act==='dologin'){S.auth=true;S.modal=null;render();toast(tx('Hallo ','Salut ')+M.kai.n+tx('! Du bist eingeloggt.',' ! Tu es connecté.'));return}
+ if(act==='guest'){S.auth='guest';closeAll();window.scrollTo(0,0);toast(tx('Du schaust dich als Gast um.','Tu visites en tant qu’invité.'));if(cur!=='start')location.hash='start';return}
+ if(act==='reg'){e.preventDefault();openReg();return}
+ if(act==='rback'){readReg();S.rg.step--;sheet(true);return}
+ if(act==='rav'){S.rg.av=+id;sheet(true);return}
+ if(act==='rrole'){const i=+id,r=S.rg.roles;S.rg.roles=r.includes(i)?r.filter(x=>x!==i):[...r,i];sheet(true);return}
+ if(act==='rnext'){readReg();const r=S.rg,err=t=>{$('#rerr').textContent=t};
+  if(r.step===1){if(r.name.length<2)return err(tx('Bitte gib einen Namen mit mindestens 2 Zeichen ein.','Indique un pseudo d’au moins 2 caractères.'));if(!/^\S+@\S+\.\S+$/.test(r.mail))return err(tx('Diese E-Mail-Adresse sieht nicht richtig aus.','Cette adresse e-mail ne semble pas correcte.'));if(r.pw.length<8)return err(tx('Das Passwort braucht mindestens 8 Zeichen.','Le mot de passe doit avoir au moins 8 caractères.'))}
+  if(r.step===2){const a=age(r.dob);if(a==null){sheet(true);return err(tx('Bitte gib dein Geburtsdatum ein.','Indique ta date de naissance.'))}
+   if($('#rOk')==null){sheet(true);return}
+   if(a<13)return;if(a<18){if(!/^\S+@\S+\.\S+$/.test(r.par))return err(tx('Bitte gib die E-Mail von Mutter oder Vater an.','Indique l’e-mail d’un parent.'));if(!r.parOk)return err(tx('Bitte bestätige, dass deine Eltern einverstanden sind.','Confirme que tes parents sont d’accord.'))}
+   if(!r.ok)return err(tx('Bitte bestätige, dass deine Angaben stimmen.','Confirme que tes informations sont exactes.'))}
+  if(r.step===3&&!r.net)return err(tx('Bitte bestätige die Regeln, damit es weitergeht.','Accepte les règles pour continuer.'));
+  r.step++;sheet(true);return}
+ if(act==='rdone'){const r=S.rg,RO=[['Cosplayer','Cosplayeur'],['Crafter','Crafteur'],['Fotograf','Photographe'],['Neu dabei','Nouveau']],a=age(r.dob);
+  Object.assign(M.kai,{n:r.name,h:'@'+r.name.toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'')||'@neu',f:AVP[r.av],roles:(r.roles.length?r.roles:[3]).map(i=>RO[i]),age:a<18?'U18':'18',r:['Schweiz','Suisse'],bio:['Neu bei CosHub.','Nouveau sur CosHub.']});
+  S.auth=true;S.newUser=true;S.modal=null;closeAll();window.scrollTo(0,0);toast(tx('Willkommen, ','Bienvenue, ')+r.name+'!');if(cur!=='ich')location.hash='ich';return}
+ if(act==='tab'){S.tab=id;render()}
+
+ else if(act==='ft'){S.ft=id;render()}
+ else if(act==='sc'){S.sc=id;render()}
+ else if(act==='stab'){S.stab=id;render()}
+ else if(act==='fc'){S.fc=id;$('#flist').innerHTML=flist();document.querySelectorAll('[data-act=fc]').forEach(c=>c.classList.toggle('on',c.dataset.id===id))}
+ else if(act==='going'){S.going[id]=!S.going[id];render();toast(S.going[id]?tx('Super, du bist dabei! Die Treffpunkte findest du hier.','Génial, tu y vas ! Les rendez-vous sont ici.'):tx('Okay, ausgetragen.','D’accord, désinscrit.'))}
+ else if(act==='like'){S.liked[id]=!S.liked[id];render()}
+ else if(act==='pack'){S.pack[id]=!S.pack[id];if(PACK.every((_,i)=>S.pack[i]))earn('Bereit für die Con');render()}
+ else if(act==='interest'){S.sheet=id;S.done=false;sheet()}
+ else if(act==='send'){const g=ges(S.sheet),u=g.u||youth(),w=u?'aylin':g.by,msg=($('#msg')||{}).value||'';S.sent[g.id]=1;g.i++;S.done=true;
+  S.conv[g.id]={with:w,title:g.t,unread:0,msgs:[{me:1,x:msg,t:['jetzt','maintenant']}]};const gid=g.id;
+  later(1500,()=>{S.typing[gid]=1});
+  later(4000,()=>{delete S.typing[gid];const c=S.conv[gid];c.msgs.push({x:REPLY[w],t:['jetzt','maintenant']});if(cur!=='chat-'+gid)c.unread++;S.acc[gid]=1;toast(tx('Neue Nachricht von ','Nouveau message de ')+M[w].n);earn('Crew-Mitglied')});
+  render()}
+ else if(act==='close'){closeAll()}
+ else if(act==='wa'){S.wa=id;sheet()}
+ else if(act==='modal'){S.modal=id;sheet()}
+ else if(act==='netq'){S.modal='netq';sheet()}
+ else if(act==='youth'){S.modal='youth';sheet()}
+ else if(act==='ask'){S.modal='ask';S.mpre=id?id.split('|'):null;sheet(true)}
+ else if(act==='postq'){const t=$('#aT').value.trim(),x=$('#aX').value.trim(),c=$('#aC').value;
+  if(t.length<5){$('#qerr').textContent=tx('Schreib deine Frage bitte etwas ausführlicher.','Écris ta question un peu plus en détail.');$('#aT').setAttribute('aria-invalid','true');return}
+  const nid='q'+(uid++);TH.unshift({id:nid,cat:c,t,by:'kai',ago:['gerade eben','à l’instant'],x:x||'…',ans:[]});S.modal=null;earn('Neugierig');
+  later(2000,()=>{S.typing[nid]=1});
+  later(6000,()=>{delete S.typing[nid];thr(nid).ans.push({by:'aylin',x:['Gute Frage! Schau auch mal bei den Tutorials vorbei. Und an der nächsten Build Night helfen wir dir gern direkt.','Bonne question ! Jette aussi un œil aux tutos. Et à la prochaine Build Night, on t’aide volontiers sur place.'],h:0,ago:['gerade eben','à l’instant']});toast(tx('Aylin hat auf deine Frage geantwortet','Aylin a répondu à ta question'))});
+  go('thema-'+nid)}
+ else if(act==='answer'){const ta=$('#ansIn'),x=ta.value.trim();if(!x){$('#aerr').textContent=tx('Schreib zuerst etwas.','Écris d’abord quelque chose.');return}
+  thr(id).ans.push({by:'kai',x,h:0,ago:['gerade eben','à l’instant']});ta.value='';earn('Hilfsbereit');toast(tx('Danke fürs Helfen!','Merci pour ton aide !'));render()}
+ else if(act==='help'){S.help[id]=!S.help[id];render()}
+ else if(act==='cmt'){const inp=$('#cmtIn'),x=inp.value.trim();if(!x)return;(BC[id]=BC[id]||[]).push({by:'kai',x});inp.value='';render()}
+ else if(act==='share'){const t=$('#sT').value.trim(),c=$('#sC').value,f=$('#sF').files[0],x=$('#sX').value.trim();
+  if(!t){$('#serr').textContent=tx('Gib deinem Kostüm einen Titel.','Donne un titre à ton costume.');return}
+  if(!$('#sOk').checked){$('#serr').textContent=tx('Bitte bestätige, dass alle auf dem Foto einverstanden sind.','Confirme que tout le monde sur la photo est d’accord.');return}
+  let img=null;try{if(f)img=URL.createObjectURL(f)}catch(_){}
+  const nid='u'+(uid++);B.unshift({id:nid,by:'kai',t,cat:c,k:KIND[c],c:'#ff4fa3',l:0,time:['–','–'],desc:x||'…',mat:[],img});S.modal=null;earn('Showcase-Star');go('build-'+nid)}
+ else if(act==='tgo'){const [t,j]=id.split(':');S.tstep[t]=+j;render()}
+ else if(act==='tdone'){if(!S.tdone[id]){S.tdone[id]=1;earn('Tutorial-Profi');toast(tx('Geschafft, stark!','Bravo, c’est fait !'))}render()}
+ else if(act==='chat'){const inp=$('#chatIn'),x=inp.value.trim();if(!x)return;const c=S.conv[id];c.msgs.push({me:1,x,t:['jetzt','maintenant']});inp.value='';
+  later(900,()=>{S.typing[id]=1});later(2600,()=>{delete S.typing[id];c.msgs.push({x:SMALL[c.msgs.length%SMALL.length],t:['jetzt','maintenant']});if(cur!=='chat-'+id)c.unread++});render();$('#chatIn').focus()}
+ else if(act==='report')toast(tx('Danke! Die Moderation schaut es sich an.','Merci ! La modération va regarder.'));
+ else if(act==='soon')toast(tx('Das ist in der Demo nur angedeutet.','Dans la démo, c’est seulement esquissé.'));
+ else if(act==='logout'){S.auth=false;closeAll();window.scrollTo(0,0);toast(tx('Bis bald!','À bientôt !'))}
+ else if(act==='reset'){S=fresh();G=clone(G0);B=clone(B0);BC=clone(BC0);TH=clone(TH0);M.kai=JSON.parse(JSON.stringify(KAI0));cur='';last='';if(location.hash==='#start'||!location.hash)onHash();else location.hash='start'}
+ else if(act==='jump'){S.auth=true;go(id)}
+ else if(act==='step'){const j=+id-1;
+  if(j===-1){if(mem()){S.auth=false;S.sheet=null}else S.auth=true;render(true);if(S.auth)toast(tx('Hallo ','Salut ')+M.kai.n+'!');return}
+  S.auth=true;
+  if(j===0){S.pend='info';S.tab='info';go('con-aare')}
+  else if(j===1){S.pend='gesuche';S.tab='gesuche';S.hint=true;go('con-aare');setTimeout(()=>{const c=document.querySelector('.pulse');c&&c.scrollIntoView({block:'center'})},80)}
+  else if(j===2)go('profil-mika');
+  else{if(S.sent.g1)go('chat-g1');else{S.sheet='g1';S.done=false;if(cur==='profil-mika')sheet();else{keep=true;go('profil-mika')}}}}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='lf')return;e.preventDefault();
+ const em=$('#em'),pw=$('#pw'),er=$('#err');let msg='';
+ if(!/^\S+@\S+\.\S+$/.test(em.value.trim()))msg=tx('Diese E-Mail-Adresse sieht nicht richtig aus.','Cette adresse e-mail ne semble pas correcte.');else if(!pw.value)msg=tx('Bitte gib dein Passwort ein.','Indique ton mot de passe.');
+ em.setAttribute('aria-invalid',msg&&!pw.value===false?'true':'false');
+ if(msg){er.textContent=msg;return}
+ S.auth=true;render(true);toast(tx('Hallo ','Salut ')+M.kai.n+'!')});
+document.addEventListener('input',e=>{if(e.target.id==='fq'){S.q=e.target.value;$('#flist').innerHTML=flist()}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.id==='chatIn'){e.preventDefault();const b=document.querySelector('[data-act=chat]');b&&b.click()}
+ if(e.key==='Enter'&&e.target.id==='cmtIn'){e.preventDefault();const b=document.querySelector('[data-act=cmt]');b&&b.click()}
+ if(e.key==='Escape'&&(S.sheet||S.wa||S.modal))closeAll()});
+$('#dbtn').addEventListener('click',()=>{const d=$('#demo'),o=d.hidden;d.hidden=!o;$('#dbtn').setAttribute('aria-expanded',o);$('#dbtn').textContent=o?'✕ Demo':'▶ Demo'});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='agree')$('#send').disabled=!t.checked;
+ else if(t.id==='conSel'){S.cf=t.value;render()}
+ else if(t.id==='rD'){readReg();sheet(true)}
+ else if(t.id==='labT')document.body.classList.toggle('lab',t.checked)});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeAll()});
+const tick=setInterval(()=>{for(const el of document.querySelectorAll('[data-cd]'))el.innerHTML=cd(el.dataset.cd)},1000);
+onHash();
+}
+</script>
+</body>
+</html>
